@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>willy_juncheng 新人学习页</title>
+  <style>
+    :root {
+      --sidebar-bg:#1e2130; --sidebar-text:#9ca3af; --sidebar-hover:#2d3148; --sidebar-accent:#3b82f6;
+      --bg:#f0f2f5; --panel:#ffffff; --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+      --green:#16a34a; --yellow:#d97706; --blue:#2563eb; --gray:#6b7280;
+      --shadow-sm:0 1px 2px rgba(0,0,0,.04),0 1px 3px rgba(0,0,0,.06);
+      --shadow-md:0 4px 6px -1px rgba(0,0,0,.07),0 2px 4px -2px rgba(0,0,0,.05);
+      --radius:10px;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; padding-left:240px; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.72; -webkit-font-smoothing:antialiased; }
+    .topnav { position:fixed; left:0; top:0; bottom:0; width:240px; z-index:100; display:flex; flex-direction:column; gap:2px; padding:0 14px 20px; background:var(--sidebar-bg); border-right:1px solid rgba(255,255,255,.06); overflow-y:auto; }
+    .topnav::-webkit-scrollbar { width:4px; }
+    .topnav::-webkit-scrollbar-thumb { background:rgba(255,255,255,.1); border-radius:2px; }
+    .topnav::before { content:"IG 竞品洞察"; display:block; color:#fff; font-size:15px; font-weight:700; padding:22px 14px 18px; margin-bottom:6px; border-bottom:1px solid rgba(255,255,255,.08); letter-spacing:.02em; }
+    .topnav a { display:flex; align-items:center; gap:10px; color:var(--sidebar-text); text-decoration:none; font-size:14px; padding:10px 14px; border-radius:8px; transition:all .15s ease; font-weight:500; }
+    .topnav a:hover { background:var(--sidebar-hover); color:#fff; text-decoration:none; }
+    .topnav a[aria-current="page"] { background:var(--sidebar-accent); color:#fff; }
+    .topnav a::before { content:""; display:inline-block; width:18px; height:18px; flex-shrink:0; background:currentColor; -webkit-mask-size:contain; mask-size:contain; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-position:center; mask-position:center; }
+    .topnav a[href="index.html"]::before { -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='7' height='7' rx='1'/%3E%3Crect x='14' y='3' width='7' height='7' rx='1'/%3E%3Crect x='3' y='14' width='7' height='7' rx='1'/%3E%3Crect x='14' y='14' width='7' height='7' rx='1'/%3E%3C/svg%3E"); mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='7' height='7' rx='1'/%3E%3Crect x='14' y='3' width='7' height='7' rx='1'/%3E%3Crect x='3' y='14' width='7' height='7' rx='1'/%3E%3Crect x='14' y='14' width='7' height='7' rx='1'/%3E%3C/svg%3E"); }
+    .topnav a[href="willy_juncheng.html"]::before, .topnav a[href="mikeshao_classic_car_parts.html"]::before { -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 20c0-4 4-6 8-6s8 2 8 6'/%3E%3C/svg%3E"); mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 20c0-4 4-6 8-6s8 2 8 6'/%3E%3C/svg%3E"); }
+    .topnav a[href="video_scripts.html"]::before { -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='6' width='14' height='12' rx='2'/%3E%3Cpath d='M16 10l6-3v10l-6-3z'/%3E%3C/svg%3E"); mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='6' width='14' height='12' rx='2'/%3E%3Cpath d='M16 10l6-3v10l-6-3z'/%3E%3C/svg%3E"); }
+    .topnav a[href="leads.html"]::before { -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Ccircle cx='12' cy='12' r='5'/%3E%3Ccircle cx='12' cy='12' r='1.5'/%3E%3C/svg%3E"); mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Ccircle cx='12' cy='12' r='5'/%3E%3Ccircle cx='12' cy='12' r='1.5'/%3E%3C/svg%3E"); }
+    .topnav a[href="material_base.html"]::before { -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cellipse cx='12' cy='5' rx='8' ry='3'/%3E%3Cpath d='M4 5v6c0 1.5 3.5 3 8 3s8-1.5 8-3V5'/%3E%3Cpath d='M4 11v6c0 1.5 3.5 3 8 3s8-1.5 8-3v-6'/%3E%3C/svg%3E"); mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cellipse cx='12' cy='5' rx='8' ry='3'/%3E%3Cpath d='M4 5v6c0 1.5 3.5 3 8 3s8-1.5 8-3V5'/%3E%3Cpath d='M4 11v6c0 1.5 3.5 3 8 3s8-1.5 8-3v-6'/%3E%3C/svg%3E"); }
+    header { position:relative; padding:48px 36px 36px; background:linear-gradient(135deg,#1e2130 0%,#2a3050 50%,#1e3a5f 100%); border-bottom:3px solid var(--sidebar-accent); color:#fff; overflow:hidden; }
+    header::after { content:""; position:absolute; right:0; top:0; bottom:0; width:300px; background:radial-gradient(circle at 80% 50%,rgba(59,130,246,.15) 0%,transparent 70%); pointer-events:none; }
+    header .wrap, main { max-width:1180px; margin:0 auto; position:relative; }
+    header h1 { color:#fff; }
+    header p { color:rgba(255,255,255,.7); font-size:15px; }
+    h1 { margin:0 0 10px; font-size:32px; font-weight:700; letter-spacing:-.5px; overflow-wrap:anywhere; }
+    h2 { margin:36px 0 16px; padding:10px 0 0 12px; font-size:22px; font-weight:700; border-top:none; border-left:4px solid var(--sidebar-accent); overflow-wrap:anywhere; }
+    h3 { margin:22px 0 10px; font-size:17px; font-weight:600; color:#374151; overflow-wrap:anywhere; }
+    p { margin:9px 0; }
+    a { color:var(--blue); text-decoration:none; overflow-wrap:anywhere; word-break:break-word; }
+    a:hover { text-decoration:underline; }
+    code { background:#f3f4f6; padding:2px 6px; border-radius:4px; font-size:13px; font-family:"SF Mono","Fira Code",ui-monospace,monospace; overflow-wrap:anywhere; word-break:break-word; }
+    main { padding:28px 36px 60px; }
+    ol,ul { margin:8px 0; padding-left:22px; }
+    ol li,ul li { margin:4px 0; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+    .grid3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:20px; min-width:0; box-shadow:var(--shadow-sm); transition:box-shadow .2s ease,transform .2s ease; }
+    .card:hover { box-shadow:var(--shadow-md); transform:translateY(-1px); }
+    .callout { background:linear-gradient(135deg,#fffbeb 0%,#fef3c7 100%); border:1px solid #fde68a; border-left:4px solid var(--yellow); border-radius:0 8px 8px 0; padding:16px 20px; margin:16px 0; box-shadow:var(--shadow-sm); }
+    .callout strong { color:#78350f; }
+    .note { color:var(--muted); font-size:14px; }
+    td > p.note { margin-top:8px; padding:8px 12px; background:#f9fafb; border-radius:6px; border-left:3px solid var(--line); font-size:13px; line-height:1.6; color:var(--muted); }
+    .badge { display:inline-flex; align-items:center; margin:2px 6px 2px 0; padding:4px 12px; border-radius:999px; color:#fff; font-size:12px; font-weight:600; line-height:1.4; white-space:nowrap; box-shadow:0 1px 2px rgba(0,0,0,.1); }
+    .green { background:var(--green); } .yellow { background:var(--yellow); } .blue { background:var(--blue); } .gray { background:var(--gray); }
+    table { width:100%; border-collapse:collapse; margin:12px 0 20px; background:var(--panel); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow-sm); }
+    th,td { border:none; border-bottom:1px solid var(--line); padding:12px 14px; vertical-align:top; overflow-wrap:anywhere; word-break:break-word; }
+    th { background:#f9fafb; text-align:left; font-weight:600; font-size:13px; color:#374151; text-transform:uppercase; letter-spacing:.03em; border-bottom:2px solid #e5e7eb; }
+    tr:last-child td { border-bottom:none; }
+    tbody tr { transition:background .12s; }
+    tbody tr:hover td { background:#f9fafb; }
+    .comment-table td:nth-child(1) { font-weight:500; color:var(--ink); }
+    .comment-table td:nth-child(2) { color:var(--muted); font-size:13px; }
+    .quote { border:1px solid #e0e7ff; border-left:4px solid var(--blue); padding:12px 16px; margin:10px 0; background:#f8faff; border-radius:0 8px 8px 0; }
+    .quote strong { color:#1e40af; }
+    .script { background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:24px; margin:20px 0; min-width:0; box-shadow:var(--shadow-sm); transition:box-shadow .2s ease; }
+    .script:hover { box-shadow:var(--shadow-md); }
+    .script h2 { margin-top:0; padding-left:12px; }
+    .script h3 { border-left:3px solid var(--sidebar-accent); padding-left:10px; margin-left:-2px; }
+    .script .quote { margin:8px 0; }
+    .lead-card { background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:24px; margin:20px 0; min-width:0; box-shadow:var(--shadow-sm); transition:box-shadow .2s ease; }
+    .lead-card:hover { box-shadow:var(--shadow-md); }
+    .lead-card h2 { margin-top:0; display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding-left:12px; }
+    .metric-row { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:6px 0; }
+    .metric { display:inline-flex; align-items:center; background:#f3f4f6; border:1px solid var(--line); padding:3px 10px; border-radius:6px; color:#374151; font-size:13px; margin:2px 6px 2px 0; font-weight:500; }
+    .link-list { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
+    .link-list a { background:#eff6ff; color:#1d4ed8; padding:5px 12px; border-radius:6px; text-decoration:none; font-size:13px; font-weight:500; border:1px solid #bfdbfe; transition:all .15s; }
+    .link-list a:hover { background:var(--blue); color:#fff; border-color:var(--blue); text-decoration:none; }
+    .video-card { display:grid; grid-template-columns:180px minmax(0,1fr); gap:20px; align-items:start; }
+    .video-card > * { min-width:0; }
+    .thumb { width:100%; aspect-ratio:9/16; object-fit:cover; border-radius:8px; background:#f3f4f6; box-shadow:var(--shadow-sm); }
+    .frame-strip { display:flex; gap:10px; overflow-x:auto; margin:12px 0 14px; padding-bottom:6px; width:100%; max-width:100%; }
+    .frame-strip figure { margin:0; flex:0 0 128px; }
+    .frame-strip img { width:128px; aspect-ratio:9/16; object-fit:cover; border-radius:6px; background:#f3f4f6; box-shadow:var(--shadow-sm); }
+    .frame-strip figcaption { color:var(--muted); font-size:12px; text-align:center; margin-top:4px; }
+    .rhythm-list { margin:8px 0; padding-left:18px; }
+    .timeline { display:flex; width:100%; height:24px; overflow:hidden; border-radius:6px; background:#f3f4f6; margin:10px 0; box-shadow:inset 0 1px 2px rgba(0,0,0,.06); }
+    .timeline span { display:block; min-width:2px; transition:opacity .15s; }
+    .timeline span:hover { opacity:.8; }
+    .phase-hook { background:#3b82f6; } .phase-proof { background:#10b981; } .phase-detail { background:#f59e0b; } .phase-end { background:#6b7280; }
+    .toc { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+    .toc a { background:#f3f4f6; color:#374151; padding:6px 14px; border-radius:8px; text-decoration:none; font-size:13px; font-weight:500; border:1px solid var(--line); transition:all .15s; }
+    .toc a:hover { background:var(--sidebar-accent); color:#fff; border-color:var(--sidebar-accent); text-decoration:none; }
+    @media (max-width:820px) {
+      html { scroll-padding-top:60px; }
+      body { padding-left:0; }
+      .topnav { position:sticky; top:0; left:0; right:0; bottom:auto; width:100%; flex-direction:row; flex-wrap:wrap; padding:8px 14px; gap:4px; }
+      .topnav::before { display:none; }
+      .topnav a { padding:6px 10px; font-size:13px; }
+      .topnav a::before { display:none; }
+      .grid,.grid3,.video-card { grid-template-columns:1fr; }
+      header { padding:32px 20px 24px; }
+      header::after { display:none; }
+      main { padding:20px 18px 50px; }
+      h1 { font-size:26px; }
+      h2 { font-size:19px; }
+      table { display:block; overflow-x:auto; white-space:normal; max-width:100%; }
+      .frame-strip figure { flex-basis:72px; }
+      .frame-strip img { width:72px; }
+      .metric { font-size:12px; padding:2px 8px; }
+    }
+  </style>
+</head>
+<body>
+<nav class="topnav"><a href="index.html">总览</a>
+<a href="willy_juncheng.html" aria-current="page">willy_juncheng</a>
+<a href="mikeshao_classic_car_parts.html">mikeshao</a>
+<a href="video_scripts.html">选题脚本</a>
+<a href="leads.html">客户线索</a>
+<a href="material_base.html">素材底座</a></nav>
+<header><div class="wrap"><h1>willy_juncheng 新人学习页</h1><p>工厂信任型账号：产品、客户问题、视频拍法拆解。</p></div></header>
+<main>
+
+    <section class="callout">
+      <strong>学习优先级：</strong>优先学习。它更像工厂负责人账号，最适合新人理解：产品怎么被做出来、海外客户为什么相信工厂、评论区为什么会直接问价格和发货。
+    </section>
+
+    <section>
+      <h2>账号基本画像</h2>
+      
+    <table>
+      <tr><th>账号</th><td>willy_juncheng</td></tr>
+      <tr><th>粉丝</th><td>122046</td></tr>
+      <tr><th>帖子总数</th><td>176</td></tr>
+      <tr><th>样本帖子</th><td>111</td></tr>
+      <tr><th>样本评论</th><td>1247</td></tr>
+      <tr><th>简介</th><td>We develop and produce any auto body metal parts<br>vintage car：<br>Landcrusier<br>early bronco<br>dutsunS30<br>Mustang1967<br>porsche<br>Austinmini<br>landRover defender</td></tr>
+      <tr><th>外链</th><td>None</td></tr>
+    </table>
+    
+      <p><span class="badge yellow">黄色：文案和资料推断</span>一句话定位：工厂信任型账号。它的内容主要用于让海外客户理解“这些复古车车身件真的能被生产出来，并且能围绕具体车型采购”。</p>
+    </section>
+
+    <section>
+      <h2>新人要先理解的产品知识</h2>
+      <p><span class="badge gray">灰色：待公司补充</span>以下产品知识只能作为学习框架，具体到你们公司是否能做、怎么报价、怎么交付，必须问内部同事确认。</p>
+      <div class="grid">
+        <div class="card">
+          <h3>你要先懂的产品词</h3>
+          <p><strong>车身壳：</strong>不是小配件，而是复古车修复里很核心的大件结构。</p>
+          <p><strong>钣金件：</strong>门板、翼子板、车顶、地板、尾部、车头结构等金属件。</p>
+          <p><strong>原厂复刻：</strong>客户期待尺寸和原车接近，所以孔位、左右舵、年份差异都很敏感。</p>
+          <p><strong>经典设计：</strong>客户买的不只是零件，也是在买情怀和修复可能性。</p>
+        </div>
+        <div class="card">
+          <h3>本账号高频车型</h3>
+          <p>bronco（70）, fj40（44）, defender（31）, ae86（21）, mini（21）, 240z（20）, porsche（20）, land rover（17）, datsun（15）, land cruiser（12）, 964（12）, fastback（11）</p>
+          <p>新人看到这些车型名，要能问同事：公司能不能做？能做整车壳还是部分件？有没有样品？是否有不同年份版本？</p>
+        </div>
+      </div>
+      <h3>英文产品词速查</h3>
+      <table><tr><th>英文词</th><th>新人要理解的中文意思</th></tr><tr><td>body shell</td><td>车身壳/白车身，大件结构件，不是普通小配件</td></tr><tr><td>panel</td><td>钣金件/覆盖件，例如车顶、地板、翼子板、门板</td></tr><tr><td>fitment</td><td>适配度，客户最担心买回去装不上</td></tr><tr><td>LHD/RHD</td><td>左舵/右舵，会影响孔位、雨刮、内饰和市场</td></tr><tr><td>OEM</td><td>原厂规格/原厂件，客户常用来判断尺寸是否准确</td></tr><tr><td>replica</td><td>复刻件，不等于随便仿制，客户会看尺寸和工艺证据</td></tr><tr><td>corrosion protection</td><td>防腐/防锈处理，复古车车身件高频疑问</td></tr><tr><td>dealer/distributor</td><td>经销商/分销商，通常代表批量合作机会</td></tr></table>
+    </section>
+
+    <section>
+      <h2>客户到底是谁</h2>
+      <p><span class="badge green">绿色：真实评论原文</span>从评论看，客户大致包括三类：海外经典车玩家、修复厂/改装店、潜在经销商或批量采购者。</p>
+      <p>他们不是只问“好不好看”。他们会问价格、发货、左右舵、能否进口、材料、防腐、适配、某车型有没有、能不能做代理。新人拍视频时要把这些问题当成选题来源。</p>
+    </section>
+
+    <section>
+      <h2>客户问题素材库</h2>
+      
+            <h3>价格和购买方式（294 条样本命中） <span class="badge green">绿色：真实评论原文</span></h3>
+            <p>客户已经从围观进入购买判断阶段，最关心的是多少钱、怎么买、是否能下单。</p>
+            <table class="comment-table"><tr><th>真实评论原文</th><th>中文翻译/解释</th><th>原帖链接</th><th>帖子文案片段</th></tr><tr><td>Hello. I would like to request a quote for a complete and assembled body shell for a 1977 Ford Bronco Early (first generation). I want the body to be made of metal, with a high-quality anti-corrosion treatment applied throughout the entire structure. It should come painted in blue (Marlin Blue), with a white top and white front. Thank you, I look forward to your response.</td><td>客户在问价格、报价或购买方式；客户在追问材料、焊点、防腐、喷涂或质量；提到的车型/产品词：福特 Bronco 复古越野车、车身壳/白车身、防腐/防锈。</td><td><a href="https://www.instagram.com/p/DIeKU6ppGAS/" target="_blank" rel="noopener noreferrer">DIeKU6ppGAS</a></td><td>Don‘t worry about tariffs#bronco#autoparts<p class="note">中文摘要：涉及：福特 Bronco 复古越野车。</p></td></tr><tr><td>I know @larry_chen_foto mentioned in the video about what point does restoration end with this. I think it’s a fair split, people could buy and use new panels, but people like me who would sadly never really get the chance to drive one of these cars, it gives us an opportunity to do so. Also I truly believe that here in America we could do something like this</td><td>客户在问价格、报价或购买方式；提到的车型/产品词：钣金件/覆盖件。</td><td><a href="https://www.instagram.com/p/DYtk-NqlZrX/" target="_blank" rel="noopener noreferrer">DYtk-NqlZrX</a></td><td>We must have really struck a nerve with our latest @hagerty Capturing Car Culture episode, because it looks like we will hit one million views in 24hrs for the very first time. @yi<p class="note">中文摘要：涉及：日产/Datsun 240Z、丰田 AE86；借外部媒体/探厂内容建立信任。</p></td></tr><tr><td>This is my favorite choice, but I imagine assembling this car—engine, suspension, and all the necessary components—would be quite expensive. What’s your estimate for the total cost?</td><td>客户在问价格、报价或购买方式。</td><td><a href="https://www.instagram.com/p/C-4J2iKxaDo/" target="_blank" rel="noopener noreferrer">C-4J2iKxaDo</a></td><td>The FJ45 body we produce#fj40 #fj45 #toyota #classiccars<p class="note">中文摘要：涉及：丰田 Land Cruiser FJ40。</p></td></tr><tr><td>Roof skins for hind civic ballade and ek hatch and sedans there is a market will surely also cost less than the carbon firbre and Fibre ones being made and sold</td><td>客户在建议做车顶蒙皮，认为 Honda Civic/Ballade/EK 等车型有市场。</td><td><a href="https://www.instagram.com/p/DYwT7hVpc-s/" target="_blank" rel="noopener noreferrer">DYwT7hVpc-s</a></td><td>So many units need to be shipped to the dealers today#bronco#dealer<p class="note">中文摘要：涉及：福特 Bronco 复古越野车、经销商；带有发货、订单、经销或批发导向。</p></td></tr><tr><td>Does this mean they are shipping to UK for individual customers? And how much? Since Land rover don&#x27;t make these now shouldn&#x27;t be a problem for them?</td><td>客户在问价格、报价或购买方式；客户关心能否跨境发货、进口或运费；提到的车型/产品词：路虎 Land Rover。</td><td><a href="https://www.instagram.com/p/DOS510Hkeff/" target="_blank" rel="noopener noreferrer">DOS510Hkeff</a></td><td>We are currently participating in the LRO show#defender#classiccar<p class="note">中文摘要：涉及：Land Rover Defender。</p></td></tr><tr><td>Do you also fabricate car bodies for other old cars/ old school. I am interested full complete car body for Datsun 260z 2+2 model year 1972-1976.</td><td>提到的车型/产品词：Datsun 260Z、Datsun 经典车。</td><td><a href="https://www.instagram.com/p/DA_Q1XqPlNv/" target="_blank" rel="noopener noreferrer">DA_Q1XqPlNv</a></td><td>ep1/3_lets start make ford bronco1977#classiccars #bronco<p class="note">中文摘要：涉及：福特 Bronco 复古越野车。</p></td></tr></table>
+            
+            <h3>运输和进口（69 条样本命中） <span class="badge green">绿色：真实评论原文</span></h3>
+            <p>客户不是只问产品本身，而是在判断跨境采购是否现实：能不能到港、运费多少、清关是否麻烦。</p>
+            <table class="comment-table"><tr><th>真实评论原文</th><th>中文翻译/解释</th><th>原帖链接</th><th>帖子文案片段</th></tr><tr><td>Guys. One very big important question. Do you get the measurement from an OEM part or from other reproduction parts? They fit like crap. If you copy those, your product will be super inaccurate and everybody will blame your quality. Try always to put on original parts like the quarter extensions to make sure your body matches to original parts. ✌🏼</td><td>客户担心尺寸、孔位、左右舵或原厂件适配；客户在追问材料、焊点、防腐、喷涂或质量；评论涉及中国制造、复刻件可信度或品牌风险；提到的车型/产品词：原厂规格/原厂件。</td><td><a href="https://www.instagram.com/p/DZWREHXhZPS/" target="_blank" rel="noopener noreferrer">DZWREHXhZPS</a></td><td>f0rd Mustang Fastback Dsah mass production#classiccars #bronco #240z#mustang<p class="note">中文摘要：涉及：福特 Bronco 复古越野车、日产/Datsun 240Z、福特 Mustang、Fastback 掀背/溜背车身版本；重点在展示工厂、生产过程、冲压/装配/模具等制造能力。</p></td></tr><tr><td>Collision Repair Industry here since the 80s, ill be honest, I worked on these new from Toyota when near new and I&#x27;ve personally seen one of these bought into Australia, I was very impressed, anyone hating on gaps and build quality never worked on an original one</td><td>客户关心能否跨境发货、进口或运费；客户在追问材料、焊点、防腐、喷涂或质量。</td><td><a href="https://www.instagram.com/p/DYyfk1nHcw3/" target="_blank" rel="noopener noreferrer">DYyfk1nHcw3</a></td><td>Let‘s see if this taillight can be installed successfully for AE86#distributor#dealer#toyota<p class="note">中文摘要：涉及：丰田 AE86、经销商、分销商/代理商；带有发货、订单、经销或批发导向。</p></td></tr><tr><td>You really should have gone with the RHD Japanese chassis to reproduce not the LHD USA only spec shell, you’ve really limited your market to only America or someone who’s willing to RHD covert a shell they just bought in the wrong seating/steering format.</td><td>客户指出右舵市场需求：如果只复刻左舵美国规格，会限制日本/亚洲等右舵市场。</td><td><a href="https://www.instagram.com/p/DT1__c5jvLF/" target="_blank" rel="noopener noreferrer">DT1__c5jvLF</a></td><td>asamblely Toyota AE86#classiccars #AE86<p class="note">中文摘要：涉及：丰田 AE86。</p></td></tr><tr><td>Does this mean they are shipping to UK for individual customers? And how much? Since Land rover don&#x27;t make these now shouldn&#x27;t be a problem for them?</td><td>客户在问价格、报价或购买方式；客户关心能否跨境发货、进口或运费；提到的车型/产品词：路虎 Land Rover。</td><td><a href="https://www.instagram.com/p/DOS510Hkeff/" target="_blank" rel="noopener noreferrer">DOS510Hkeff</a></td><td>We are currently participating in the LRO show#defender#classiccar<p class="note">中文摘要：涉及：Land Rover Defender。</p></td></tr><tr><td>Why everyone outside of the united states isn&#x27;t crying about these classic body parts except us? China came a long way with a lot of their services</td><td>评论涉及中国制造、复刻件可信度或品牌风险。</td><td><a href="https://www.instagram.com/p/DWWuo7TEbQ4/" target="_blank" rel="noopener noreferrer">DWWuo7TEbQ4</a></td><td>I spent the day in Baoying China at @mikeshao_classic_car_parts and @juncheng_willy&#x27;s factory. This place is no joke, as soon as I saw they were making brand new 240z and AE86 bodi<p class="note">中文摘要：涉及：福特 Bronco 复古越野车、日产/Datsun 240Z、丰田 AE86、钣金件/覆盖件、原厂规格/原厂件；重点在展示工厂、生产过程、冲压/装配/模具等制造能力；带有发货、订单、经销或批发导向；借外部媒体/探厂内容建立信任。</p></td></tr><tr><td>Do not invest on Bronco that much due to USA tariffs Invest on Defender 90/110, classic Porsche and maybe British classics. Great work!</td><td>客户关心能否跨境发货、进口或运费；提到的车型/产品词：福特 Bronco 复古越野车、Land Rover Defender。</td><td><a href="https://www.instagram.com/p/DHAb5kUxWqV/" target="_blank" rel="noopener noreferrer">DHAb5kUxWqV</a></td><td>Mass production of any automotive sheet metal parts#wholesale<p class="note">中文摘要：涉及：批发；重点在展示工厂、生产过程、冲压/装配/模具等制造能力；带有发货、订单、经销或批发导向。</p></td></tr></table>
+            
+            <h3>车型和品类请求（240 条样本命中） <span class="badge green">绿色：真实评论原文</span></h3>
+            <p>反复出现的车型请求是最直接的品类机会信号，新人要学会把车型名称和客户需求连起来。</p>
+            <table class="comment-table"><tr><th>真实评论原文</th><th>中文翻译/解释</th><th>原帖链接</th><th>帖子文案片段</th></tr><tr><td>Hello. I would like to request a quote for a complete and assembled body shell for a 1977 Ford Bronco Early (first generation). I want the body to be made of metal, with a high-quality anti-corrosion treatment applied throughout the entire structure. It should come painted in blue (Marlin Blue), with a white top and white front. Thank you, I look forward to your response.</td><td>客户在问价格、报价或购买方式；客户在追问材料、焊点、防腐、喷涂或质量；提到的车型/产品词：福特 Bronco 复古越野车、车身壳/白车身、防腐/防锈。</td><td><a href="https://www.instagram.com/p/DIeKU6ppGAS/" target="_blank" rel="noopener noreferrer">DIeKU6ppGAS</a></td><td>Don‘t worry about tariffs#bronco#autoparts<p class="note">中文摘要：涉及：福特 Bronco 复古越野车。</p></td></tr><tr><td>Guys. One very big important question. Do you get the measurement from an OEM part or from other reproduction parts? They fit like crap. If you copy those, your product will be super inaccurate and everybody will blame your quality. Try always to put on original parts like the quarter extensions to make sure your body matches to original parts. ✌🏼</td><td>客户担心尺寸、孔位、左右舵或原厂件适配；客户在追问材料、焊点、防腐、喷涂或质量；评论涉及中国制造、复刻件可信度或品牌风险；提到的车型/产品词：原厂规格/原厂件。</td><td><a href="https://www.instagram.com/p/DZWREHXhZPS/" target="_blank" rel="noopener noreferrer">DZWREHXhZPS</a></td><td>f0rd Mustang Fastback Dsah mass production#classiccars #bronco #240z#mustang<p class="note">中文摘要：涉及：福特 Bronco 复古越野车、日产/Datsun 240Z、福特 Mustang、Fastback 掀背/溜背车身版本；重点在展示工厂、生产过程、冲压/装配/模具等制造能力。</p></td></tr><tr><td>Well done! Amazing! Separately, do you have any clues or advice on the best way to pursue an EV retromod dream from scratch? I mean, starting with nothing but the idea. For instance, is anyone in China producing EV powerplants and running gear that could be teamed straight away with one of the classic bodies featured in your report?</td><td>客户在问是否可以把经典车车身和电动车动力/底盘结合，属于改装新方向需求。</td><td><a href="https://www.instagram.com/p/DYvdur1Dzzm/" target="_blank" rel="noopener noreferrer">DYvdur1Dzzm</a></td><td>We did it!!! One million views in less than 24hrs on the @hagerty YouTube channel. Only the second ever video to do so, first one being @jasoncammisa&#x27;s Tesla Cyber Truck review! If<p class="note">中文摘要：借外部媒体/探厂内容建立信任。</p></td></tr><tr><td>I was an ae86 fanatic back in the day. I wish I had the foresight to save some of the wrecked chassis i had back then. All the parts could be swapped right over. Used to be able to get sr5&#x27;s for $500 and GTS for $1200+.</td><td>提到的车型/产品词：丰田 AE86。</td><td><a href="https://www.instagram.com/p/DYtk-NqlZrX/" target="_blank" rel="noopener noreferrer">DYtk-NqlZrX</a></td><td>We must have really struck a nerve with our latest @hagerty Capturing Car Culture episode, because it looks like we will hit one million views in 24hrs for the very first time. @yi<p class="note">中文摘要：涉及：日产/Datsun 240Z、丰田 AE86；借外部媒体/探厂内容建立信任。</p></td></tr><tr><td>Roof skins for hind civic ballade and ek hatch and sedans there is a market will surely also cost less than the carbon firbre and Fibre ones being made and sold</td><td>客户在建议做车顶蒙皮，认为 Honda Civic/Ballade/EK 等车型有市场。</td><td><a href="https://www.instagram.com/p/DYwT7hVpc-s/" target="_blank" rel="noopener noreferrer">DYwT7hVpc-s</a></td><td>So many units need to be shipped to the dealers today#bronco#dealer<p class="note">中文摘要：涉及：福特 Bronco 复古越野车、经销商；带有发货、订单、经销或批发导向。</p></td></tr><tr><td>Thank you very much@larry_chen_foto@yipyeets for visiting our factory. We will do our utmost to ensure that all details are perfected#classiccars#240z#ae86</td><td>提到的车型/产品词：日产/Datsun 240Z、丰田 AE86。</td><td><a href="https://www.instagram.com/p/DWZ0z3YSC6H/" target="_blank" rel="noopener noreferrer">DWZ0z3YSC6H</a></td><td>Thank you very much@larry_chen_foto@yipyeets for visiting our factory. We will do our utmost to ensure that all details are perfected#classiccars#240z#ae86<p class="note">中文摘要：涉及：日产/Datsun 240Z、丰田 AE86；重点在展示工厂、生产过程、冲压/装配/模具等制造能力。</p></td></tr></table>
+            
+            <h3>适配和尺寸准确性（22 条样本命中） <span class="badge green">绿色：真实评论原文</span></h3>
+            <p>这类客户往往懂车，会担心买回去装不上、孔位不对、左右舵不匹配。</p>
+            <table class="comment-table"><tr><th>真实评论原文</th><th>中文翻译/解释</th><th>原帖链接</th><th>帖子文案片段</th></tr><tr><td>Guys. One very big important question. Do you get the measurement from an OEM part or from other reproduction parts? They fit like crap. If you copy those, your product will be super inaccurate and everybody will blame your quality. Try always to put on original parts like the quarter extensions to make sure your body matches to original parts. ✌🏼</td><td>客户担心尺寸、孔位、左右舵或原厂件适配；客户在追问材料、焊点、防腐、喷涂或质量；评论涉及中国制造、复刻件可信度或品牌风险；提到的车型/产品词：原厂规格/原厂件。</td><td><a href="https://www.instagram.com/p/DZWREHXhZPS/" target="_blank" rel="noopener noreferrer">DZWREHXhZPS</a></td><td>f0rd Mustang Fastback Dsah mass production#classiccars #bronco #240z#mustang<p class="note">中文摘要：涉及：福特 Bronco 复古越野车、日产/Datsun 240Z、福特 Mustang、Fastback 掀背/溜背车身版本；重点在展示工厂、生产过程、冲压/装配/模具等制造能力。</p></td></tr><tr><td>Good afternoon, I would like to build a car with an FJ45 pickup body. Can you tell me which chassis might fit it or where I can find one? I would also like other components for the body, electronics, instruments, optics, and chrome parts. Perhaps you have already been asked these questions. Thank you.</td><td>客户担心尺寸、孔位、左右舵或原厂件适配。</td><td><a href="https://www.instagram.com/p/DOp2vBKDgLj/" target="_blank" rel="noopener noreferrer">DOp2vBKDgLj</a></td><td>FJ45 body shell#classiccars #fj40 #toyota #autoparts #wholesale #distributor<p class="note">中文摘要：涉及：丰田 Land Cruiser FJ40、车身壳/白车身、分销商/代理商、批发；带有发货、订单、经销或批发导向。</p></td></tr><tr><td>You really should have gone with the RHD Japanese chassis to reproduce not the LHD USA only spec shell, you’ve really limited your market to only America or someone who’s willing to RHD covert a shell they just bought in the wrong seating/steering format.</td><td>客户指出右舵市场需求：如果只复刻左舵美国规格，会限制日本/亚洲等右舵市场。</td><td><a href="https://www.instagram.com/p/DT1__c5jvLF/" target="_blank" rel="noopener noreferrer">DT1__c5jvLF</a></td><td>asamblely Toyota AE86#classiccars #AE86<p class="note">中文摘要：涉及：丰田 AE86。</p></td></tr><tr><td>I just want to see their 240z body with OEM Nissan parts attached, so we can all have some confidence that things will actually bolt up correctly.</td><td>客户想看到 240Z 车身装上原厂 Nissan 配件的实测效果，以确认孔位和适配没问题。</td><td><a href="https://www.instagram.com/p/DYtk-NqlZrX/" target="_blank" rel="noopener noreferrer">DYtk-NqlZrX</a></td><td>We must have really struck a nerve with our latest @hagerty Capturing Car Culture episode, because it looks like we will hit one million views in 24hrs for the very first time. @yi<p class="note">中文摘要：涉及：日产/Datsun 240Z、丰田 AE86；借外部媒体/探厂内容建立信任。</p></td></tr><tr><td>Do you have rear quarter panels or roof panels or door panels or floor panels for 1990-1995 Nissan Pathfinders?</td><td>提到的车型/产品词：钣金件/覆盖件。</td><td><a href="https://www.instagram.com/p/DAZtyEBy_aO/" target="_blank" rel="noopener noreferrer">DAZtyEBy_aO</a></td><td>We may be the fastest sheet metal mass production factory<p class="note">中文摘要：重点在展示工厂、生产过程、冲压/装配/模具等制造能力。</p></td></tr><tr><td>Would you be able to supply parts to convert a coupe to a fastback such as roof quarter panels trunk lid etc</td><td>提到的车型/产品词：Fastback 掀背/溜背车身版本、钣金件/覆盖件。</td><td><a href="https://www.instagram.com/p/DZWREHXhZPS/" target="_blank" rel="noopener noreferrer">DZWREHXhZPS</a></td><td>f0rd Mustang Fastback Dsah mass production#classiccars #bronco #240z#mustang<p class="note">中文摘要：涉及：福特 Bronco 复古越野车、日产/Datsun 240Z、福特 Mustang、Fastback 掀背/溜背车身版本；重点在展示工厂、生产过程、冲压/装配/模具等制造能力。</p></td></tr></table>
+            
+            <h3>材料、质量和工艺（25 条样本命中） <span class="badge green">绿色：真实评论原文</span></h3>
+            <p>客户会追问材料、防腐、加固和质量，这说明只拍成品不够，要拍制造细节和检测逻辑。</p>
+            <table class="comment-table"><tr><th>真实评论原文</th><th>中文翻译/解释</th><th>原帖链接</th><th>帖子文案片段</th></tr><tr><td>People talking smack about this company saying it&#x27;s a Chinese company that these bodies will rust in no time have no idea what they&#x27;re talking about. Go to YouTube Hagerty has a video on where they took a tour of their facility. These car bodies are made of the same gauge of steel as the originals but have better rust protection, When you see the factory the production line the molds everything You will realize that this is not some Mickey Mouse operation.</td><td>客户在替工厂背书：他说批评中国工厂的人不了解情况，Hagerty 探厂视频展示了生产线、模具和防锈处理，说明这不是小作坊。</td><td><a href="https://www.instagram.com/p/DYyfk1nHcw3/" target="_blank" rel="noopener noreferrer">DYyfk1nHcw3</a></td><td>Let‘s see if this taillight can be installed successfully for AE86#distributor#dealer#toyota<p class="note">中文摘要：涉及：丰田 AE86、经销商、分销商/代理商；带有发货、订单、经销或批发导向。</p></td></tr><tr><td>Hello. I would like to request a quote for a complete and assembled body shell for a 1977 Ford Bronco Early (first generation). I want the body to be made of metal, with a high-quality anti-corrosion treatment applied throughout the entire structure. It should come painted in blue (Marlin Blue), with a white top and white front. Thank you, I look forward to your response.</td><td>客户在问价格、报价或购买方式；客户在追问材料、焊点、防腐、喷涂或质量；提到的车型/产品词：福特 Bronco 复古越野车、车身壳/白车身、防腐/防锈。</td><td><a href="https://www.instagram.com/p/DIeKU6ppGAS/" target="_blank" rel="noopener noreferrer">DIeKU6ppGAS</a></td><td>Don‘t worry about tariffs#bronco#autoparts<p class="note">中文摘要：涉及：福特 Bronco 复古越野车。</p></td></tr><tr><td>Guys. One very big important question. Do you get the measurement from an OEM part or from other reproduction parts? They fit like crap. If you copy those, your product will be super inaccurate and everybody will blame your quality. Try always to put on original parts like the quarter extensions to make sure your body matches to original parts. ✌🏼</td><td>客户担心尺寸、孔位、左右舵或原厂件适配；客户在追问材料、焊点、防腐、喷涂或质量；评论涉及中国制造、复刻件可信度或品牌风险；提到的车型/产品词：原厂规格/原厂件。</td><td><a href="https://www.instagram.com/p/DZWREHXhZPS/" target="_blank" rel="noopener noreferrer">DZWREHXhZPS</a></td><td>f0rd Mustang Fastback Dsah mass production#classiccars #bronco #240z#mustang<p class="note">中文摘要：涉及：福特 Bronco 复古越野车、日产/Datsun 240Z、福特 Mustang、Fastback 掀背/溜背车身版本；重点在展示工厂、生产过程、冲压/装配/模具等制造能力。</p></td></tr><tr><td>China has gotten better and better at quality manufacturing, but we can&#x27;t simply ignore the fact that the government provides massive subsidies to domestic businesses for one sole purpose: eliminate global competition. It&#x27;s bigger than simply getting cheaper stuff, and we are buying right into it.</td><td>客户承认中国制造质量在提升，但也担心补贴和全球竞争问题，这是品牌信任与产地风险讨论。</td><td><a href="https://www.instagram.com/p/DYtk-NqlZrX/" target="_blank" rel="noopener noreferrer">DYtk-NqlZrX</a></td><td>We must have really struck a nerve with our latest @hagerty Capturing Car Culture episode, because it looks like we will hit one million views in 24hrs for the very first time. @yi<p class="note">中文摘要：涉及：日产/Datsun 240Z、丰田 AE86；借外部媒体/探厂内容建立信任。</p></td></tr><tr><td>Collision Repair Industry here since the 80s, ill be honest, I worked on these new from Toyota when near new and I&#x27;ve personally seen one of these bought into Australia, I was very impressed, anyone hating on gaps and build quality never worked on an original one</td><td>客户关心能否跨境发货、进口或运费；客户在追问材料、焊点、防腐、喷涂或质量。</td><td><a href="https://www.instagram.com/p/DYyfk1nHcw3/" target="_blank" rel="noopener noreferrer">DYyfk1nHcw3</a></td><td>Let‘s see if this taillight can be installed successfully for AE86#distributor#dealer#toyota<p class="note">中文摘要：涉及：丰田 AE86、经销商、分销商/代理商；带有发货、订单、经销或批发导向。</p></td></tr><tr><td>Very cool! I ran a similar machine back in the late 90&#x27;s early 2000&#x27;s but it had 2 tables and a 12 tool head. And it did wood and not metal but similar on how it ran</td><td>客户在追问材料、焊点、防腐、喷涂或质量；客户表达正面兴趣或情绪认可。</td><td><a href="https://www.instagram.com/p/DYiqVmLNN8y/" target="_blank" rel="noopener noreferrer">DYiqVmLNN8y</a></td><td>Take a look at our mold production#bronco #distributor<p class="note">中文摘要：涉及：福特 Bronco 复古越野车、分销商/代理商；重点在展示工厂、生产过程、冲压/装配/模具等制造能力；带有发货、订单、经销或批发导向。</p></td></tr></table>
+            
+            <h3>经销和批发（7 条样本命中） <span class="badge green">绿色：真实评论原文</span></h3>
+            <p>这些评论不是普通零售询问，而是潜在渠道或批量合作信号。</p>
+            <table class="comment-table"><tr><th>真实评论原文</th><th>中文翻译/解释</th><th>原帖链接</th><th>帖子文案片段</th></tr><tr><td>RHD Hakosuka and Kenmeri GTR please. I can be your Asia market dealer but only focused on RHD. 🤙😉👍🙏</td><td>客户担心尺寸、孔位、左右舵或原厂件适配；这可能是经销、批发或批量合作信号；提到的车型/产品词：右舵、经销商。</td><td><a href="https://www.instagram.com/p/DOxdQynjijn/" target="_blank" rel="noopener noreferrer">DOxdQynjijn</a></td><td>Nissan datsun240z project have been finished looking for wholesaler and distributer around world#classiccars #wholesale #distributor #nissan#datsun<p class="note">中文摘要：涉及：日产/Datsun 240Z、Datsun 经典车、分销商/代理商、批发；带有发货、订单、经销或批发导向。</p></td></tr><tr><td>I would be interested in becoming a dealer ! Do you set up distribution</td><td>客户表达想成为经销商，并询问是否可以建立分销合作。</td><td><a href="https://www.instagram.com/p/DYwT7hVpc-s/" target="_blank" rel="noopener noreferrer">DYwT7hVpc-s</a></td><td>So many units need to be shipped to the dealers today#bronco#dealer<p class="note">中文摘要：涉及：福特 Bronco 复古越野车、经销商；带有发货、订单、经销或批发导向。</p></td></tr><tr><td>Do you sell individual cabins or it has to be wholesale ?</td><td>这可能是经销、批发或批量合作信号；提到的车型/产品词：批发。</td><td><a href="https://www.instagram.com/p/DOfo9Eujvkq/" target="_blank" rel="noopener noreferrer">DOfo9Eujvkq</a></td><td>#classiccars#landroverdefender110#looking#for#wholesale<p class="note">中文摘要：涉及：Land Rover Defender、批发；带有发货、订单、经销或批发导向。</p></td></tr><tr><td>I want to be a distributor, so what are the requirements?</td><td>这可能是经销、批发或批量合作信号；提到的车型/产品词：分销商/代理商。</td><td><a href="https://www.instagram.com/p/DPjaPd4kXyh/" target="_blank" rel="noopener noreferrer">DPjaPd4kXyh</a></td><td>back to my work after national day vocation#classiccars #fj40 #distributor<p class="note">中文摘要：涉及：丰田 Land Cruiser FJ40、分销商/代理商；带有发货、订单、经销或批发导向。</p></td></tr><tr><td>Like a dealer for completed shells?</td><td>这可能是经销、批发或批量合作信号；提到的车型/产品词：经销商。</td><td><a href="https://www.instagram.com/p/DOxdQynjijn/" target="_blank" rel="noopener noreferrer">DOxdQynjijn</a></td><td>Nissan datsun240z project have been finished looking for wholesaler and distributer around world#classiccars #wholesale #distributor #nissan#datsun<p class="note">中文摘要：涉及：日产/Datsun 240Z、Datsun 经典车、分销商/代理商、批发；带有发货、订单、经销或批发导向。</p></td></tr><tr><td>Yall need a USA distributor?</td><td>客户在问是否需要美国分销商，这是潜在渠道合作信号。</td><td><a href="https://www.instagram.com/p/DYwT7hVpc-s/" target="_blank" rel="noopener noreferrer">DYwT7hVpc-s</a></td><td>So many units need to be shipped to the dealers today#bronco#dealer<p class="note">中文摘要：涉及：福特 Bronco 复古越野车、经销商；带有发货、订单、经销或批发导向。</p></td></tr></table>
+            
+            <h3>联系和响应问题（25 条样本命中） <span class="badge green">绿色：真实评论原文</span></h3>
+            <p>客户愿意私信是机会；抱怨没人回复是风险，会直接伤害可信度。</p>
+            <table class="comment-table"><tr><th>真实评论原文</th><th>中文翻译/解释</th><th>原帖链接</th><th>帖子文案片段</th></tr><tr><td>@steve_harty some of the earlier reels say to email them for inquiries and not message on IG. Pretty sure their email address is on their FB page.</td><td>客户想私信联系，或在抱怨回复不及时。</td><td><a href="https://www.instagram.com/p/DNNEzSIAXOT/" target="_blank" rel="noopener noreferrer">DNNEzSIAXOT</a></td><td>#earlybronco free shipping to any location free customization any color you want#bronco #classiccars #fj40 #autoparts<p class="note">中文摘要：涉及：福特 Bronco 复古越野车、丰田 Land Cruiser FJ40；带有发货、订单、经销或批发导向。</p></td></tr><tr><td>I asked them 10+ times to give me a price + shipping for a 240z roof panel. No useful replies. Waste of time folks.</td><td>客户抱怨：他多次询问 240Z 车顶板的价格和运费，但没有得到有效回复，所以觉得浪费时间。</td><td><a href="https://www.instagram.com/p/DYtk-NqlZrX/" target="_blank" rel="noopener noreferrer">DYtk-NqlZrX</a></td><td>We must have really struck a nerve with our latest @hagerty Capturing Car Culture episode, because it looks like we will hit one million views in 24hrs for the very first time. @yi<p class="note">中文摘要：涉及：日产/Datsun 240Z、丰田 AE86；借外部媒体/探厂内容建立信任。</p></td></tr><tr><td>We sent email and WhatsApp but no response, This gives us the impression of little confidence in your credibility.</td><td>客户抱怨：已经发了邮件和 WhatsApp 但没人回复，这会让客户对可信度产生怀疑。</td><td><a href="https://www.instagram.com/p/DXYPA4bNBcY/" target="_blank" rel="noopener noreferrer">DXYPA4bNBcY</a></td><td>#nissan#dutsun240z seatfloor base mass stamping production#classiccars #jdmcars<p class="note">中文摘要：涉及：日产/Datsun 240Z；重点在展示工厂、生产过程、冲压/装配/模具等制造能力。</p></td></tr><tr><td>Bro! I do t need free shipping. All I need is you to reply to our email. Do you know how to click reply , send?</td><td>客户关心能否跨境发货、进口或运费；客户想私信联系，或在抱怨回复不及时。</td><td><a href="https://www.instagram.com/p/DNNEzSIAXOT/" target="_blank" rel="noopener noreferrer">DNNEzSIAXOT</a></td><td>#earlybronco free shipping to any location free customization any color you want#bronco #classiccars #fj40 #autoparts<p class="note">中文摘要：涉及：福特 Bronco 复古越野车、丰田 Land Cruiser FJ40；带有发货、订单、经销或批发导向。</p></td></tr><tr><td>Hello Juncheng i wrote you message but you didnt answer and reply - could you please check you inbox? Thank you</td><td>客户想私信联系，或在抱怨回复不及时。</td><td><a href="https://www.instagram.com/p/DT9II2-kb0E/" target="_blank" rel="noopener noreferrer">DT9II2-kb0E</a></td><td>Toy0taAE86 body shell process#classiccars #ae86<p class="note">中文摘要：涉及：丰田 AE86、车身壳/白车身；重点在展示工厂、生产过程、冲压/装配/模具等制造能力。</p></td></tr><tr><td>Would like pricing on bronco body’s, defender bodies as well as your email. Order 2 to start. [email已脱敏]</td><td>客户在问价格、报价或购买方式；客户想私信联系，或在抱怨回复不及时；提到的车型/产品词：福特 Bronco 复古越野车、Land Rover Defender。</td><td><a href="https://www.instagram.com/p/DWP4oUaM67R/" target="_blank" rel="noopener noreferrer">DWP4oUaM67R</a></td><td>Do you have any better suggestions for this detail? Please share them with me, and we will upgrade better#bronco<p class="note">中文摘要：涉及：福特 Bronco 复古越野车。</p></td></tr></table>
+            
+            <h3>信任、质疑和品牌风险（15 条样本命中） <span class="badge green">绿色：真实评论原文</span></h3>
+            <p>海外客户对复刻件和中国制造会有天然质疑，视频必须用证据回应，而不是只喊口号。</p>
+            <table class="comment-table"><tr><th>真实评论原文</th><th>中文翻译/解释</th><th>原帖链接</th><th>帖子文案片段</th></tr><tr><td>People talking smack about this company saying it&#x27;s a Chinese company that these bodies will rust in no time have no idea what they&#x27;re talking about. Go to YouTube Hagerty has a video on where they took a tour of their facility. These car bodies are made of the same gauge of steel as the originals but have better rust protection, When you see the factory the production line the molds everything You will realize that this is not some Mickey Mouse operation.</td><td>客户在替工厂背书：他说批评中国工厂的人不了解情况，Hagerty 探厂视频展示了生产线、模具和防锈处理，说明这不是小作坊。</td><td><a href="https://www.instagram.com/p/DYyfk1nHcw3/" target="_blank" rel="noopener noreferrer">DYyfk1nHcw3</a></td><td>Let‘s see if this taillight can be installed successfully for AE86#distributor#dealer#toyota<p class="note">中文摘要：涉及：丰田 AE86、经销商、分销商/代理商；带有发货、订单、经销或批发导向。</p></td></tr><tr><td>Guys. One very big important question. Do you get the measurement from an OEM part or from other reproduction parts? They fit like crap. If you copy those, your product will be super inaccurate and everybody will blame your quality. Try always to put on original parts like the quarter extensions to make sure your body matches to original parts. ✌🏼</td><td>客户担心尺寸、孔位、左右舵或原厂件适配；客户在追问材料、焊点、防腐、喷涂或质量；评论涉及中国制造、复刻件可信度或品牌风险；提到的车型/产品词：原厂规格/原厂件。</td><td><a href="https://www.instagram.com/p/DZWREHXhZPS/" target="_blank" rel="noopener noreferrer">DZWREHXhZPS</a></td><td>f0rd Mustang Fastback Dsah mass production#classiccars #bronco #240z#mustang<p class="note">中文摘要：涉及：福特 Bronco 复古越野车、日产/Datsun 240Z、福特 Mustang、Fastback 掀背/溜背车身版本；重点在展示工厂、生产过程、冲压/装配/模具等制造能力。</p></td></tr><tr><td>Well done! Amazing! Separately, do you have any clues or advice on the best way to pursue an EV retromod dream from scratch? I mean, starting with nothing but the idea. For instance, is anyone in China producing EV powerplants and running gear that could be teamed straight away with one of the classic bodies featured in your report?</td><td>客户在问是否可以把经典车车身和电动车动力/底盘结合，属于改装新方向需求。</td><td><a href="https://www.instagram.com/p/DYvdur1Dzzm/" target="_blank" rel="noopener noreferrer">DYvdur1Dzzm</a></td><td>We did it!!! One million views in less than 24hrs on the @hagerty YouTube channel. Only the second ever video to do so, first one being @jasoncammisa&#x27;s Tesla Cyber Truck review! If<p class="note">中文摘要：借外部媒体/探厂内容建立信任。</p></td></tr><tr><td>China has gotten better and better at quality manufacturing, but we can&#x27;t simply ignore the fact that the government provides massive subsidies to domestic businesses for one sole purpose: eliminate global competition. It&#x27;s bigger than simply getting cheaper stuff, and we are buying right into it.</td><td>客户承认中国制造质量在提升，但也担心补贴和全球竞争问题，这是品牌信任与产地风险讨论。</td><td><a href="https://www.instagram.com/p/DYtk-NqlZrX/" target="_blank" rel="noopener noreferrer">DYtk-NqlZrX</a></td><td>We must have really struck a nerve with our latest @hagerty Capturing Car Culture episode, because it looks like we will hit one million views in 24hrs for the very first time. @yi<p class="note">中文摘要：涉及：日产/Datsun 240Z、丰田 AE86；借外部媒体/探厂内容建立信任。</p></td></tr><tr><td>Why everyone outside of the united states isn&#x27;t crying about these classic body parts except us? China came a long way with a lot of their services</td><td>评论涉及中国制造、复刻件可信度或品牌风险。</td><td><a href="https://www.instagram.com/p/DWWuo7TEbQ4/" target="_blank" rel="noopener noreferrer">DWWuo7TEbQ4</a></td><td>I spent the day in Baoying China at @mikeshao_classic_car_parts and @juncheng_willy&#x27;s factory. This place is no joke, as soon as I saw they were making brand new 240z and AE86 bodi<p class="note">中文摘要：涉及：福特 Bronco 复古越野车、日产/Datsun 240Z、丰田 AE86、钣金件/覆盖件、原厂规格/原厂件；重点在展示工厂、生产过程、冲压/装配/模具等制造能力；带有发货、订单、经销或批发导向；借外部媒体/探厂内容建立信任。</p></td></tr><tr><td>Where is your factory in china I am planning to source body parts in china pl confirm are you participating in conton fair october 25</td><td>客户想知道中国工厂在哪里，并计划在中国采购车身件。</td><td><a href="https://www.instagram.com/p/DOabur1juDw/" target="_blank" rel="noopener noreferrer">DOabur1juDw</a></td><td>FJ45 double carbin#classiccars #fj40 #toyota<p class="note">中文摘要：涉及：丰田 Land Cruiser FJ40。</p></td></tr></table>
+            
+            <h3>正面反馈和情绪（63 条样本命中） <span class="badge green">绿色：真实评论原文</span></h3>
+            <p>正面反馈说明内容有吸引力，但新人要继续追问：客户到底是被产品、工厂还是车型情怀打动。</p>
+            <table class="comment-table"><tr><th>真实评论原文</th><th>中文翻译/解释</th><th>原帖链接</th><th>帖子文案片段</th></tr><tr><td>Well done! Amazing! Separately, do you have any clues or advice on the best way to pursue an EV retromod dream from scratch? I mean, starting with nothing but the idea. For instance, is anyone in China producing EV powerplants and running gear that could be teamed straight away with one of the classic bodies featured in your report?</td><td>客户在问是否可以把经典车车身和电动车动力/底盘结合，属于改装新方向需求。</td><td><a href="https://www.instagram.com/p/DYvdur1Dzzm/" target="_blank" rel="noopener noreferrer">DYvdur1Dzzm</a></td><td>We did it!!! One million views in less than 24hrs on the @hagerty YouTube channel. Only the second ever video to do so, first one being @jasoncammisa&#x27;s Tesla Cyber Truck review! If<p class="note">中文摘要：借外部媒体/探厂内容建立信任。</p></td></tr><tr><td>They’d have a great product if they had a chassis to mount it too. I have a vin but the chassis is done. Same for lots of people. If there was a good ford or Chevy late model chassis to mount these on they would be flying off the shelf</td><td>中文解释：这是一条高信息评论，建议人工结合原帖继续判断具体需求。</td><td><a href="https://www.instagram.com/p/DMjjR0jgowY/" target="_blank" rel="noopener noreferrer">DMjjR0jgowY</a></td><td>”Midnight Blue“ early bronco in the Sema Show#bronco#earlybronco<p class="note">中文摘要：涉及：福特 Bronco 复古越野车。</p></td></tr><tr><td>If they’re improving on their first draft then that’s awesome, it’s always going to piss off some sort of cry baby even if they get it perfect, especially the people arguing about having an AE88 vin plate 😂</td><td>客户表达正面兴趣或情绪认可。</td><td><a href="https://www.instagram.com/p/DWWAiMICeSJ/" target="_blank" rel="noopener noreferrer">DWWAiMICeSJ</a></td><td>Visiting the new home of the AE86, in Jiangsu, China! Everybody hated on these Chinese AE86 shells when they were first unveiled in SEMA last year. Now, having seen the people and <p class="note">中文摘要：涉及：丰田 AE86；重点在展示工厂、生产过程、冲压/装配/模具等制造能力；借外部媒体/探厂内容建立信任。</p></td></tr><tr><td>I mean i get the hate but I do believe it will go away in the next few years. And if they keep improving these chassis I think that they are a amazing benefit to the community</td><td>客户表达正面兴趣或情绪认可。</td><td><a href="https://www.instagram.com/p/DYyfk1nHcw3/" target="_blank" rel="noopener noreferrer">DYyfk1nHcw3</a></td><td>Let‘s see if this taillight can be installed successfully for AE86#distributor#dealer#toyota<p class="note">中文摘要：涉及：丰田 AE86、经销商、分销商/代理商；带有发货、订单、经销或批发导向。</p></td></tr><tr><td>I think if you (or paid youtubers) to rebuild a full car from each of your vehicle bodies styles people will know they can trust the products and will be great marketing!</td><td>中文解释：这是一条高信息评论，建议人工结合原帖继续判断具体需求。</td><td><a href="https://www.instagram.com/p/DWP4oUaM67R/" target="_blank" rel="noopener noreferrer">DWP4oUaM67R</a></td><td>Do you have any better suggestions for this detail? Please share them with me, and we will upgrade better#bronco<p class="note">中文摘要：涉及：福特 Bronco 复古越野车。</p></td></tr><tr><td>Very cool! I ran a similar machine back in the late 90&#x27;s early 2000&#x27;s but it had 2 tables and a 12 tool head. And it did wood and not metal but similar on how it ran</td><td>客户在追问材料、焊点、防腐、喷涂或质量；客户表达正面兴趣或情绪认可。</td><td><a href="https://www.instagram.com/p/DYiqVmLNN8y/" target="_blank" rel="noopener noreferrer">DYiqVmLNN8y</a></td><td>Take a look at our mold production#bronco #distributor<p class="note">中文摘要：涉及：福特 Bronco 复古越野车、分销商/代理商；重点在展示工厂、生产过程、冲压/装配/模具等制造能力；带有发货、订单、经销或批发导向。</p></td></tr></table>
+            
+    </section>
+
+    <section>
+      <h2>高互动内容和视频节奏怎么理解</h2>
+      <p><span class="badge blue">蓝色：场景切分实测已接入</span>本账号接入 9 条真实 Reels/mp4 学习卡，其中 9 条取得视频素材；ASR 会单独标注可信度，无人声/水印/背景音乐噪声不作为证据。</p>
+      <p><span class="badge yellow">黄色：互动数据推断</span>高互动不等于可以照抄。点赞高可能来自车型热度、发布时间、平台推荐或情绪传播。新人要学习的是：这条内容回答了客户哪个问题、展示了产品哪个证据。</p>
+      <table><tr><th>帖子</th><th>类型</th><th>点赞</th><th>评论</th><th>播放</th><th>文案片段</th></tr><tr><td><a href="https://www.instagram.com/p/DAc6m76pkdG/" target="_blank" rel="noopener noreferrer">DAc6m76pkdG</a></td><td>Video</td><td>36427</td><td>1366</td><td>811007</td><td>fj and lc series#fj40 #classiccars #landrover<p class="note">中文摘要：涉及：丰田 Land Cruiser FJ40。</p></td></tr><tr><td><a href="https://www.instagram.com/p/DWZRPeMEUTd/" target="_blank" rel="noopener noreferrer">DWZRPeMEUTd</a></td><td>Video</td><td>55521</td><td>919</td><td>585206</td><td>At first I was thinking maybe it was a misstep for Jun Cheng to sell their SEMA demo bodies. Because as a lot of you have seen, there have been issues with the demo unit they built which was uncovered by @bigtimebigtimebigtimebigtime. Then when I had a chance <p class="note">中文摘要：涉及：丰田 AE86、钣金件/覆盖件；重点在展示工厂、生产过程、冲压/装配/模具等制造能力；借外部媒体/探厂内容建立信任；引导客户询价或私信。</p></td></tr><tr><td><a href="https://www.instagram.com/p/DWbyX5TEXWV/" target="_blank" rel="noopener noreferrer">DWbyX5TEXWV</a></td><td>Video</td><td>33397</td><td>550</td><td>408323</td><td>You&#x27;re seeing a brand new 240z getting stamped at Jun Cheng. I saw they were starting to build these so I took the trip all the way to Bao Ying China to check out the factory to see how they are making these brand new bodies. In this quick clip that I shot on <p class="note">中文摘要：涉及：日产/Datsun 240Z；重点在展示工厂、生产过程、冲压/装配/模具等制造能力；借外部媒体/探厂内容建立信任；引导客户询价或私信。</p></td></tr><tr><td><a href="https://www.instagram.com/p/DAZtyEBy_aO/" target="_blank" rel="noopener noreferrer">DAZtyEBy_aO</a></td><td>Video</td><td>8294</td><td>282</td><td>302437</td><td>We may be the fastest sheet metal mass production factory<p class="note">中文摘要：重点在展示工厂、生产过程、冲压/装配/模具等制造能力。</p></td></tr><tr><td><a href="https://www.instagram.com/p/DGfOHPuRTYB/" target="_blank" rel="noopener noreferrer">DGfOHPuRTYB</a></td><td>Video</td><td>6709</td><td>366</td><td>181703</td><td>Do you think boxwoodgreen looks good?#bronco<p class="note">中文摘要：涉及：福特 Bronco 复古越野车。</p></td></tr><tr><td><a href="https://www.instagram.com/p/DDY-nzPRi6q/" target="_blank" rel="noopener noreferrer">DDY-nzPRi6q</a></td><td>Video</td><td>8586</td><td>220</td><td>174134</td><td>How does a mold development factory work<p class="note">中文摘要：重点在展示工厂、生产过程、冲压/装配/模具等制造能力。</p></td></tr><tr><td><a href="https://www.instagram.com/p/DRJYnLBkXzm/" target="_blank" rel="noopener noreferrer">DRJYnLBkXzm</a></td><td>Video</td><td>8323</td><td>191</td><td>173952</td><td>Nisan 240z return to Shanghai automekanika show 26-29th#shsnghai#automekanika<p class="note">中文摘要：涉及：日产/Datsun 240Z。</p></td></tr><tr><td><a href="https://www.instagram.com/p/DZRDHS3TWKD/" target="_blank" rel="noopener noreferrer">DZRDHS3TWKD</a></td><td>Video</td><td>11865</td><td>625</td><td>159657</td><td>Our first one is currently undergoing debugging and installation#Mustang1967<p class="note">中文摘要：涉及：福特 Mustang。</p></td></tr></table>
+      <h3>Top 图文帖</h3>
+      <p><span class="badge yellow">黄色：图文轮播/互动推断</span>这些不是 Reels/mp4，不做视频节奏或 ASR 分析；如果是 willy × mikeshao 合作探厂帖，会单独标注联动关系。</p>
+      <table><tr><th>图文帖</th><th>类型</th><th>点赞</th><th>评论</th><th>文案片段</th></tr><tr><td><a href="https://www.instagram.com/p/DWWuo7TEbQ4/" target="_blank" rel="noopener noreferrer">DWWuo7TEbQ4</a><br><span class="badge yellow">联动探厂帖</span></td><td>Sidecar</td><td>51133</td><td>596</td><td>I spent the day in Baoying China at @mikeshao_classic_car_parts and @juncheng_willy&#x27;s factory. This place is no joke, as soon as I saw they were making brand new 240z and AE86 bodies I knew I had to see it for myself. I shot a full length @hagerty episode on this to tell the full story. Basically my quick take away is <p class="note">中文摘要：涉及：福特 Bronco 复古越野车、日产/Datsun 240Z、丰田 AE86、钣金件/覆盖件、原厂规格/原厂件；重点在展示工厂、生产过程、冲压/装配/模具等制造能力；带有发货、订单、经销或批发导向；借外部媒体/探厂内容建立信任。</p></td></tr><tr><td><a href="https://www.instagram.com/p/DYvdur1Dzzm/" target="_blank" rel="noopener noreferrer">DYvdur1Dzzm</a><br><span class="badge yellow">联动探厂帖</span></td><td>Sidecar</td><td>16082</td><td>129</td><td>We did it!!! One million views in less than 24hrs on the @hagerty YouTube channel. Only the second ever video to do so, first one being @jasoncammisa&#x27;s Tesla Cyber Truck review! If you haven&#x27;t watched it already, check out our in depth look at Jun Cheng Manufacturing in Baoying China! #hagerty #capturingcarculture<p class="note">中文摘要：借外部媒体/探厂内容建立信任。</p></td></tr><tr><td><a href="https://www.instagram.com/p/DYtk-NqlZrX/" target="_blank" rel="noopener noreferrer">DYtk-NqlZrX</a><br><span class="badge yellow">联动探厂帖</span></td><td>Sidecar</td><td>12230</td><td>177</td><td>We must have really struck a nerve with our latest @hagerty Capturing Car Culture episode, because it looks like we will hit one million views in 24hrs for the very first time. @yipyeets, @natfl.x and @panin1x made the trek all the way to Baoying China to film this episode at Jun Cheng Manufacturing. It&#x27;s very interest<p class="note">中文摘要：涉及：日产/Datsun 240Z、丰田 AE86；借外部媒体/探厂内容建立信任。</p></td></tr><tr><td><a href="https://www.instagram.com/p/DWWAiMICeSJ/" target="_blank" rel="noopener noreferrer">DWWAiMICeSJ</a><br></td><td>Sidecar</td><td>2560</td><td>70</td><td>Visiting the new home of the AE86, in Jiangsu, China! Everybody hated on these Chinese AE86 shells when they were first unveiled in SEMA last year. Now, having seen the people and the factory behind the car, I can’t wait to rebuild my two AE86s using their parts. Juncheng Auto has been in the business of stamping out c<p class="note">中文摘要：涉及：丰田 AE86；重点在展示工厂、生产过程、冲压/装配/模具等制造能力；借外部媒体/探厂内容建立信任。</p></td></tr><tr><td><a href="https://www.instagram.com/p/DQnjrJ_kSYQ/" target="_blank" rel="noopener noreferrer">DQnjrJ_kSYQ</a><br></td><td>Sidecar</td><td>1522</td><td>38</td><td>We will exhibit this beautiful red Defender 110 body at Classic Motor Show in Birmingham,UK from Nov.07-09. Welcome to preorder this body with me! #defender110 #defender #defender90 #landrover #classicmotorshow #offroad<p class="note">中文摘要：涉及：Land Rover Defender。</p></td></tr></table>
+      <h3>Top 视频学习卡</h3>
+      <p><span class="badge blue">蓝色：场景切分实测</span>能打开原帖的先回到 Instagram 看画面；本页中文摘要只帮助你快速定位“这条大概在讲什么、能学什么”。ASR 噪声不会作为旁白证据。</p>
+      
+            <article class="card video-card">
+              <div><div class="thumb"></div></div>
+              <div>
+                <h3>视频 #1：<a href="https://www.instagram.com/p/DAc6m76pkdG/" target="_blank" rel="noopener noreferrer">DAc6m76pkdG</a></h3>
+                <p><span class="badge blue">蓝色：视频素材已深拆</span></p>
+                <p><span class="badge blue">ASR 可用</span></p>
+                <p class="metric-row">
+                  <span class="metric">播放：811007</span>
+                  <span class="metric">点赞：36427</span>
+                  <span class="metric">评论：1366</span>
+                </p>
+                <p>时长 78.32 秒；分辨率 360x640；fps 30.0；ASR 语言 en。</p>
+                
+                <p class="metric-row"><strong>真实节奏：</strong>
+                  <span class="metric">镜头段落：13</span>
+                  <span class="metric">平均段落：6.02 秒</span>
+                  <span class="metric">前 3 秒段落：1</span>
+                  <span class="metric">切换频率：1.53 cuts/10s</span>
+                  <span class="metric">中慢节奏/制造过程展示</span>
+                </p>
+                <p><span class="badge blue">蓝色：场景切分实测</span><span class="note">ffmpeg 场景切分实测</span></p>
+                <div class="timeline" aria-label="视频节奏时间轴"><span class="phase-hook" style="width:8.77%" title="0.0-6.87s 开头"></span><span class="phase-proof" style="width:9.40%" title="6.87-14.23s 产品证明"></span><span class="phase-detail" style="width:17.36%" title="14.23-27.83s 中段细节"></span><span class="phase-detail" style="width:9.15%" title="27.83-35.0s 中段细节"></span><span class="phase-detail" style="width:2.59%" title="35.0-37.03s 中段细节"></span><span class="phase-detail" style="width:3.88%" title="37.03-40.07s 中段细节"></span><span class="phase-detail" style="width:3.40%" title="40.07-42.73s 中段细节"></span><span class="phase-detail" style="width:3.92%" title="42.73-45.8s 中段细节"></span><span class="phase-detail" style="width:2.64%" title="45.8-47.87s 中段细节"></span><span class="phase-detail" style="width:4.85%" title="47.87-51.67s 中段细节"></span><span class="phase-detail" style="width:9.83%" title="51.67-59.37s 中段细节"></span><span class="phase-detail" style="width:12.68%" title="59.37-69.3s 中段细节"></span><span class="phase-end" style="width:11.36%" title="69.3-78.2s 结尾/CTA"></span></div>
+                <div class="frame-strip"><figure><img src="assets/video_frames/DAc6m76pkdG/0s.jpg" alt="DAc6m76pkdG 0s"><figcaption>0s</figcaption></figure><figure><img src="assets/video_frames/DAc6m76pkdG/3s.jpg" alt="DAc6m76pkdG 3s"><figcaption>3s</figcaption></figure><figure><img src="assets/video_frames/DAc6m76pkdG/mid.jpg" alt="DAc6m76pkdG 中段"><figcaption>中段</figcaption></figure><figure><img src="assets/video_frames/DAc6m76pkdG/end.jpg" alt="DAc6m76pkdG 结尾"><figcaption>结尾</figcaption></figure></div>
+                <ul class="rhythm-list"><li>0.0-6.87s：开头，建议学习点：前 3 秒必须让客户知道车型、产品或大件成果。</li><li>6.87-14.23s：产品证明，建议学习点：用工厂过程、孔位、材料或装配画面证明产品可信。</li><li>14.23-27.83s：中段细节，建议学习点：多给细节镜头，回应适配、质量、运输或车型疑问。</li><li>27.83-35.0s：中段细节，建议学习点：多给细节镜头，回应适配、质量、运输或车型疑问。</li><li>35.0-37.03s：中段细节，建议学习点：多给细节镜头，回应适配、质量、运输或车型疑问。</li></ul>
+            
+                <p><strong>caption 中文摘要：</strong>涉及：丰田 Land Cruiser FJ40。</p>
+                <p><strong>转写/视频中文摘要：</strong>转写大意：Hi guys, this is Juno the Boss. Today, let&#x27;s take a look at our classical cars we produced. Here are some samples of our classical cars. We have already produced models such as replacement for Toyota FT-Series, Pudde Bro。</p>
+                <p class="note"><strong>caption 原文：</strong>fj and lc series#fj40 #classiccars #landrover</p>
+                <p class="note"><strong>ASR 原文片段：</strong>Hi guys, this is Juno the Boss. Today, let&#x27;s take a look at our classical cars we produced. Here are some samples of our classical cars. We have already produced models such as replacement for Toyota FT-Series, Pudde Bronco, and Land Rover Defender. And we can</p>
+              </div>
+            </article>
+            
+
+            <article class="card video-card">
+              <div><img class="thumb" src="assets/videos/DWZRPeMEUTd/frame_3s.jpg" alt="DWZRPeMEUTd 视频截图"></div>
+              <div>
+                <h3>视频 #2：<a href="https://www.instagram.com/p/DWZRPeMEUTd/" target="_blank" rel="noopener noreferrer">DWZRPeMEUTd</a></h3>
+                <p><span class="badge blue">蓝色：视频素材已深拆</span></p>
+                <p><span class="badge blue">ASR 可用</span></p>
+                <p class="metric-row">
+                  <span class="metric">播放：585206</span>
+                  <span class="metric">点赞：55521</span>
+                  <span class="metric">评论：919</span>
+                </p>
+                <p>时长 89.81 秒；分辨率 720x1280；fps 30.0；ASR 语言 en。</p>
+                
+                <p class="metric-row"><strong>真实节奏：</strong>
+                  <span class="metric">镜头段落：21</span>
+                  <span class="metric">平均段落：4.27 秒</span>
+                  <span class="metric">前 3 秒段落：1</span>
+                  <span class="metric">切换频率：2.23 cuts/10s</span>
+                  <span class="metric">中快节奏/信息密集</span>
+                </p>
+                <p><span class="badge blue">蓝色：场景切分实测</span><span class="note">ffmpeg 场景切分实测</span></p>
+                <div class="timeline" aria-label="视频节奏时间轴"><span class="phase-hook" style="width:5.46%" title="0.0-4.9s 开头"></span><span class="phase-proof" style="width:3.53%" title="4.9-8.07s 产品证明"></span><span class="phase-proof" style="width:4.15%" title="8.07-11.8s 产品证明"></span><span class="phase-detail" style="width:3.26%" title="11.8-14.73s 中段细节"></span><span class="phase-detail" style="width:17.75%" title="14.73-30.67s 中段细节"></span><span class="phase-detail" style="width:4.30%" title="30.67-34.53s 中段细节"></span><span class="phase-detail" style="width:4.23%" title="34.53-38.33s 中段细节"></span><span class="phase-detail" style="width:5.20%" title="38.33-43.0s 中段细节"></span><span class="phase-detail" style="width:2.15%" title="43.0-44.93s 中段细节"></span><span class="phase-detail" style="width:2.27%" title="44.93-46.97s 中段细节"></span><span class="phase-detail" style="width:2.07%" title="46.97-48.83s 中段细节"></span><span class="phase-detail" style="width:2.27%" title="48.83-50.87s 中段细节"></span><span class="phase-detail" style="width:2.15%" title="50.87-52.8s 中段细节"></span><span class="phase-detail" style="width:2.26%" title="52.8-54.83s 中段细节"></span><span class="phase-detail" style="width:2.27%" title="54.83-56.87s 中段细节"></span><span class="phase-detail" style="width:6.57%" title="56.87-62.77s 中段细节"></span><span class="phase-detail" style="width:2.18%" title="62.77-64.73s 中段细节"></span><span class="phase-detail" style="width:2.23%" title="64.73-66.73s 中段细节"></span><span class="phase-detail" style="width:2.97%" title="66.73-69.4s 中段细节"></span><span class="phase-detail" style="width:13.66%" title="69.4-81.67s 中段细节"></span><span class="phase-end" style="width:8.94%" title="81.67-89.7s 结尾/CTA"></span></div>
+                <div class="frame-strip"><figure><img src="assets/video_frames/DWZRPeMEUTd/0s.jpg" alt="DWZRPeMEUTd 0s"><figcaption>0s</figcaption></figure><figure><img src="assets/video_frames/DWZRPeMEUTd/3s.jpg" alt="DWZRPeMEUTd 3s"><figcaption>3s</figcaption></figure><figure><img src="assets/video_frames/DWZRPeMEUTd/mid.jpg" alt="DWZRPeMEUTd 中段"><figcaption>中段</figcaption></figure><figure><img src="assets/video_frames/DWZRPeMEUTd/end.jpg" alt="DWZRPeMEUTd 结尾"><figcaption>结尾</figcaption></figure></div>
+                <ul class="rhythm-list"><li>0.0-4.9s：开头，建议学习点：前 3 秒必须让客户知道车型、产品或大件成果。</li><li>4.9-8.07s：产品证明，建议学习点：用工厂过程、孔位、材料或装配画面证明产品可信。</li><li>8.07-11.8s：产品证明，建议学习点：用工厂过程、孔位、材料或装配画面证明产品可信。</li><li>11.8-14.73s：中段细节，建议学习点：多给细节镜头，回应适配、质量、运输或车型疑问。</li><li>14.73-30.67s：中段细节，建议学习点：多给细节镜头，回应适配、质量、运输或车型疑问。</li></ul>
+            
+                <p><strong>caption 中文摘要：</strong>涉及：丰田 AE86、钣金件/覆盖件；重点在展示工厂、生产过程、冲压/装配/模具等制造能力；借外部媒体/探厂内容建立信任；引导客户询价或私信。</p>
+                <p><strong>转写/视频中文摘要：</strong>转写大意：画面/旁白在讲车身底盘放在治具上，一块一块装配，能看到前部、地板和两侧结构。新人应学习这种“先证明制造过程”的拍法。</p>
+                <p class="note"><strong>caption 原文：</strong>At first I was thinking maybe it was a misstep for Jun Cheng to sell their SEMA demo bodies. Because as a lot of you have seen, there have been issues with the demo unit they built which was uncovered by @bigtimebigtimebigtimebigtime. Then when I had a chance to tour their facility in BaoYing China, I realized somethin</p>
+                <p class="note"><strong>ASR 原文片段：</strong>Where they have the entire chassis on a jig and they&#x27;re just assembling it piece by piece. You can see the whole front end is all put together and then they have the floor and then the two sides of the cars. That&#x27;s incredible wall decoration right there. Dude </p>
+              </div>
+            </article>
+            
+
+            <article class="card video-card">
+              <div><img class="thumb" src="assets/videos/DWbyX5TEXWV/frame_3s.jpg" alt="DWbyX5TEXWV 视频截图"></div>
+              <div>
+                <h3>视频 #3：<a href="https://www.instagram.com/p/DWbyX5TEXWV/" target="_blank" rel="noopener noreferrer">DWbyX5TEXWV</a></h3>
+                <p><span class="badge blue">蓝色：视频素材已深拆</span></p>
+                <p><span class="badge blue">ASR 可用</span></p>
+                <p class="metric-row">
+                  <span class="metric">播放：408323</span>
+                  <span class="metric">点赞：33397</span>
+                  <span class="metric">评论：550</span>
+                </p>
+                <p>时长 89.47 秒；分辨率 720x1280；fps 30.0；ASR 语言 en。</p>
+                
+                <p class="metric-row"><strong>真实节奏：</strong>
+                  <span class="metric">镜头段落：26</span>
+                  <span class="metric">平均段落：3.43 秒</span>
+                  <span class="metric">前 3 秒段落：2</span>
+                  <span class="metric">切换频率：2.8 cuts/10s</span>
+                  <span class="metric">中快节奏/信息密集</span>
+                </p>
+                <p><span class="badge blue">蓝色：场景切分实测</span><span class="note">ffmpeg 场景切分实测</span></p>
+                <div class="timeline" aria-label="视频节奏时间轴"><span class="phase-hook" style="width:3.02%" title="0.0-2.7s 开头"></span><span class="phase-hook" style="width:2.83%" title="2.7-5.23s 开头"></span><span class="phase-proof" style="width:2.79%" title="5.23-7.73s 产品证明"></span><span class="phase-proof" style="width:2.35%" title="7.73-9.83s 产品证明"></span><span class="phase-proof" style="width:3.40%" title="9.83-12.87s 产品证明"></span><span class="phase-detail" style="width:4.62%" title="12.87-17.0s 中段细节"></span><span class="phase-detail" style="width:4.33%" title="17.0-20.87s 中段细节"></span><span class="phase-detail" style="width:2.30%" title="20.87-22.93s 中段细节"></span><span class="phase-detail" style="width:2.24%" title="22.93-24.93s 中段细节"></span><span class="phase-detail" style="width:4.02%" title="24.93-28.53s 中段细节"></span><span class="phase-detail" style="width:3.17%" title="28.53-31.37s 中段细节"></span><span class="phase-detail" style="width:8.75%" title="31.37-39.2s 中段细节"></span><span class="phase-detail" style="width:2.65%" title="39.2-41.57s 中段细节"></span><span class="phase-detail" style="width:1.60%" title="41.57-43.0s 中段细节"></span><span class="phase-detail" style="width:1.64%" title="43.0-44.47s 中段细节"></span><span class="phase-detail" style="width:1.68%" title="44.47-45.97s 中段细节"></span><span class="phase-detail" style="width:1.63%" title="45.97-47.43s 中段细节"></span><span class="phase-detail" style="width:1.72%" title="47.43-48.97s 中段细节"></span><span class="phase-detail" style="width:2.38%" title="48.97-51.1s 中段细节"></span><span class="phase-detail" style="width:2.87%" title="51.1-53.67s 中段细节"></span><span class="phase-detail" style="width:6.74%" title="53.67-59.7s 中段细节"></span><span class="phase-detail" style="width:7.82%" title="59.7-66.7s 中段细节"></span><span class="phase-detail" style="width:3.54%" title="66.7-69.87s 中段细节"></span><span class="phase-detail" style="width:7.44%" title="69.87-76.53s 中段细节"></span><span class="phase-end" style="width:11.74%" title="76.53-87.03s 结尾/CTA"></span><span class="phase-end" style="width:2.54%" title="87.03-89.3s 结尾/CTA"></span></div>
+                <div class="frame-strip"><figure><img src="assets/video_frames/DWbyX5TEXWV/0s.jpg" alt="DWbyX5TEXWV 0s"><figcaption>0s</figcaption></figure><figure><img src="assets/video_frames/DWbyX5TEXWV/3s.jpg" alt="DWbyX5TEXWV 3s"><figcaption>3s</figcaption></figure><figure><img src="assets/video_frames/DWbyX5TEXWV/mid.jpg" alt="DWbyX5TEXWV 中段"><figcaption>中段</figcaption></figure><figure><img src="assets/video_frames/DWbyX5TEXWV/end.jpg" alt="DWbyX5TEXWV 结尾"><figcaption>结尾</figcaption></figure></div>
+                <ul class="rhythm-list"><li>0.0-2.7s：开头，建议学习点：前 3 秒必须让客户知道车型、产品或大件成果。</li><li>2.7-5.23s：开头，建议学习点：前 3 秒必须让客户知道车型、产品或大件成果。</li><li>5.23-7.73s：产品证明，建议学习点：用工厂过程、孔位、材料或装配画面证明产品可信。</li><li>7.73-9.83s：产品证明，建议学习点：用工厂过程、孔位、材料或装配画面证明产品可信。</li><li>9.83-12.87s：产品证明，建议学习点：用工厂过程、孔位、材料或装配画面证明产品可信。</li></ul>
+            
+                <p><strong>caption 中文摘要：</strong>涉及：日产/Datsun 240Z；重点在展示工厂、生产过程、冲压/装配/模具等制造能力；借外部媒体/探厂内容建立信任；引导客户询价或私信。</p>
+                <p><strong>转写/视频中文摘要：</strong>转写大意：旁白强调冲压模具和大型设备带来的震动感，适合学习如何用机器运转画面证明生产能力。</p>
+                <p class="note"><strong>caption 原文：</strong>You&#x27;re seeing a brand new 240z getting stamped at Jun Cheng. I saw they were starting to build these so I took the trip all the way to Bao Ying China to check out the factory to see how they are making these brand new bodies. In this quick clip that I shot on my Google Pixel you can see them finishing the 240z rear qua</p>
+                <p class="note"><strong>ASR 原文片段：</strong>Parts of it, oh did the stamping die? The whole, it&#x27;s crazy how much the ground moves when it pushes down.</p>
+              </div>
+            </article>
+            
+
+            <article class="card video-card">
+              <div><img class="thumb" src="assets/videos/DZRDHS3TWKD/frame_3s.jpg" alt="DZRDHS3TWKD 视频截图"></div>
+              <div>
+                <h3>视频 #4：<a href="https://www.instagram.com/p/DZRDHS3TWKD/" target="_blank" rel="noopener noreferrer">DZRDHS3TWKD</a></h3>
+                <p><span class="badge blue">蓝色：视频素材已深拆</span></p>
+                <p><span class="badge blue">ASR 可用</span></p>
+                <p class="metric-row">
+                  <span class="metric">播放：159657</span>
+                  <span class="metric">点赞：11865</span>
+                  <span class="metric">评论：625</span>
+                </p>
+                <p>时长 149.13 秒；分辨率 720x1280；fps 30.0；ASR 语言 en。</p>
+                
+                <p class="metric-row"><strong>真实节奏：</strong>
+                  <span class="metric">镜头段落：5</span>
+                  <span class="metric">平均段落：29.83 秒</span>
+                  <span class="metric">前 3 秒段落：1</span>
+                  <span class="metric">切换频率：0.0 cuts/10s</span>
+                  <span class="metric">慢节奏/长镜头展示</span>
+                </p>
+                <p><span class="badge blue">蓝色：场景切分实测</span><span class="note">ffmpeg 场景切分实测；该视频有效切点较少，已用结构段补齐，适合看节奏轮廓，不宜逐秒照抄</span></p>
+                <div class="timeline" aria-label="视频节奏时间轴"><span class="phase-hook" style="width:2.01%" title="0.0-3.0s 开头"></span><span class="phase-proof" style="width:4.69%" title="3.0-10.0s 产品证明"></span><span class="phase-detail" style="width:63.29%" title="10.0-104.39s 中段细节"></span><span class="phase-detail" style="width:10.00%" title="104.39-119.3s 中段细节"></span><span class="phase-detail" style="width:20.00%" title="119.3-149.13s 中段细节"></span></div>
+                <div class="frame-strip"><figure><img src="assets/video_frames/DZRDHS3TWKD/0s.jpg" alt="DZRDHS3TWKD 0s"><figcaption>0s</figcaption></figure><figure><img src="assets/video_frames/DZRDHS3TWKD/3s.jpg" alt="DZRDHS3TWKD 3s"><figcaption>3s</figcaption></figure><figure><img src="assets/video_frames/DZRDHS3TWKD/mid.jpg" alt="DZRDHS3TWKD 中段"><figcaption>中段</figcaption></figure><figure><img src="assets/video_frames/DZRDHS3TWKD/end.jpg" alt="DZRDHS3TWKD 结尾"><figcaption>结尾</figcaption></figure></div>
+                <ul class="rhythm-list"><li>0.0-3.0s：开头，建议学习点：前 3 秒必须让客户知道车型、产品或大件成果。</li><li>3.0-10.0s：产品证明，建议学习点：用工厂过程、孔位、材料或装配画面证明产品可信。</li><li>10.0-104.39s：中段细节，建议学习点：多给细节镜头，回应适配、质量、运输或车型疑问。</li><li>104.39-119.3s：中段细节，建议学习点：多给细节镜头，回应适配、质量、运输或车型疑问。</li><li>119.3-149.13s：中段细节，建议学习点：多给细节镜头，回应适配、质量、运输或车型疑问。</li></ul>
+            
+                <p><strong>caption 中文摘要：</strong>涉及：福特 Mustang。</p>
+                <p><strong>转写/视频中文摘要：</strong>转写大意：内容围绕 1967 Mustang/Fastback 一类车身装配或部件展示。新人应关注车型年份、部位和装配过程是否说清楚。</p>
+                <p class="note"><strong>caption 原文：</strong>Our first one is currently undergoing debugging and installation#Mustang1967</p>
+                <p class="note"><strong>ASR 原文片段：</strong>This is a food mart town passed back 1967. Now it&#x27;s assembly is like a roof, right? And just almost finished this project, right? This is the first one assembled for our chicken project. So cool. And just now our staff, our college is assembling the roof and t</p>
+              </div>
+            </article>
+            
+
+            <article class="card video-card">
+              <div><div class="thumb"></div></div>
+              <div>
+                <h3>视频 #5：<a href="https://www.instagram.com/p/DAZtyEBy_aO/" target="_blank" rel="noopener noreferrer">DAZtyEBy_aO</a></h3>
+                <p><span class="badge blue">蓝色：视频素材已深拆</span></p>
+                <p><span class="badge blue">ASR 可用</span></p>
+                <p class="metric-row">
+                  <span class="metric">播放：302437</span>
+                  <span class="metric">点赞：8294</span>
+                  <span class="metric">评论：282</span>
+                </p>
+                <p>时长 50.5 秒；分辨率 360x640；fps 30.0；ASR 语言 en。</p>
+                
+                <p class="metric-row"><strong>真实节奏：</strong>
+                  <span class="metric">镜头段落：5</span>
+                  <span class="metric">平均段落：10.08 秒</span>
+                  <span class="metric">前 3 秒段落：1</span>
+                  <span class="metric">切换频率：0.4 cuts/10s</span>
+                  <span class="metric">慢节奏/长镜头展示</span>
+                </p>
+                <p><span class="badge blue">蓝色：场景切分实测</span><span class="note">ffmpeg 场景切分实测；该视频有效切点较少，已用结构段补齐，适合看节奏轮廓，不宜逐秒照抄</span></p>
+                <div class="timeline" aria-label="视频节奏时间轴"><span class="phase-hook" style="width:5.94%" title="0.0-3.0s 开头"></span><span class="phase-proof" style="width:13.86%" title="3.0-10.0s 产品证明"></span><span class="phase-detail" style="width:50.06%" title="10.0-35.28s 中段细节"></span><span class="phase-detail" style="width:9.98%" title="35.28-40.32s 中段细节"></span><span class="phase-end" style="width:19.96%" title="40.32-50.4s 结尾/CTA"></span></div>
+                <div class="frame-strip"><figure><img src="assets/video_frames/DAZtyEBy_aO/0s.jpg" alt="DAZtyEBy_aO 0s"><figcaption>0s</figcaption></figure><figure><img src="assets/video_frames/DAZtyEBy_aO/3s.jpg" alt="DAZtyEBy_aO 3s"><figcaption>3s</figcaption></figure><figure><img src="assets/video_frames/DAZtyEBy_aO/mid.jpg" alt="DAZtyEBy_aO 中段"><figcaption>中段</figcaption></figure><figure><img src="assets/video_frames/DAZtyEBy_aO/end.jpg" alt="DAZtyEBy_aO 结尾"><figcaption>结尾</figcaption></figure></div>
+                <ul class="rhythm-list"><li>0.0-3.0s：开头，建议学习点：前 3 秒必须让客户知道车型、产品或大件成果。</li><li>3.0-10.0s：产品证明，建议学习点：用工厂过程、孔位、材料或装配画面证明产品可信。</li><li>10.0-35.28s：中段细节，建议学习点：多给细节镜头，回应适配、质量、运输或车型疑问。</li><li>35.28-40.32s：中段细节，建议学习点：多给细节镜头，回应适配、质量、运输或车型疑问。</li><li>40.32-50.4s：结尾/CTA，建议学习点：收束到询价信息：车型、年份、国家、数量、部位。</li></ul>
+            
+                <p><strong>caption 中文摘要：</strong>重点在展示工厂、生产过程、冲压/装配/模具等制造能力。</p>
+                <p><strong>转写/视频中文摘要：</strong>转写大意：Hi everyone, this is Junta Auto Paths. Why we are the largest auto-seat metal parts production factory in the world? Because we can quickly produce sheet metal parts for all car models in large quantities. In this our sh。</p>
+                <p class="note"><strong>caption 原文：</strong>We may be the fastest sheet metal mass production factory</p>
+                <p class="note"><strong>ASR 原文片段：</strong>Hi everyone, this is Junta Auto Paths. Why we are the largest auto-seat metal parts production factory in the world? Because we can quickly produce sheet metal parts for all car models in large quantities. In this our sheet metal parts, this is our warehouse. </p>
+              </div>
+            </article>
+            
+
+            <article class="card video-card">
+              <div><div class="thumb"></div></div>
+              <div>
+                <h3>视频 #6：<a href="https://www.instagram.com/p/DGfOHPuRTYB/" target="_blank" rel="noopener noreferrer">DGfOHPuRTYB</a></h3>
+                <p><span class="badge blue">蓝色：视频素材已深拆</span></p>
+                <p><span class="badge blue">ASR 可用</span></p>
+                <p class="metric-row">
+                  <span class="metric">播放：181703</span>
+                  <span class="metric">点赞：6709</span>
+                  <span class="metric">评论：366</span>
+                </p>
+                <p>时长 86.93 秒；分辨率 360x640；fps 30.0；ASR 语言 en。</p>
+                
+                <p class="metric-row"><strong>真实节奏：</strong>
+                  <span class="metric">镜头段落：8</span>
+                  <span class="metric">平均段落：10.85 秒</span>
+                  <span class="metric">前 3 秒段落：2</span>
+                  <span class="metric">切换频率：0.81 cuts/10s</span>
+                  <span class="metric">中慢节奏/制造过程展示</span>
+                </p>
+                <p><span class="badge blue">蓝色：场景切分实测</span><span class="note">ffmpeg 场景切分实测</span></p>
+                <div class="timeline" aria-label="视频节奏时间轴"><span class="phase-hook" style="width:3.34%" title="0.0-2.9s 开头"></span><span class="phase-hook" style="width:5.72%" title="2.9-7.87s 开头"></span><span class="phase-proof" style="width:14.99%" title="7.87-20.9s 产品证明"></span><span class="phase-detail" style="width:13.00%" title="20.9-32.2s 中段细节"></span><span class="phase-detail" style="width:12.73%" title="32.2-43.27s 中段细节"></span><span class="phase-detail" style="width:5.56%" title="43.27-48.1s 中段细节"></span><span class="phase-detail" style="width:5.52%" title="48.1-52.9s 中段细节"></span><span class="phase-detail" style="width:38.96%" title="52.9-86.77s 中段细节"></span></div>
+                <div class="frame-strip"><figure><img src="assets/video_frames/DGfOHPuRTYB/0s.jpg" alt="DGfOHPuRTYB 0s"><figcaption>0s</figcaption></figure><figure><img src="assets/video_frames/DGfOHPuRTYB/3s.jpg" alt="DGfOHPuRTYB 3s"><figcaption>3s</figcaption></figure><figure><img src="assets/video_frames/DGfOHPuRTYB/mid.jpg" alt="DGfOHPuRTYB 中段"><figcaption>中段</figcaption></figure><figure><img src="assets/video_frames/DGfOHPuRTYB/end.jpg" alt="DGfOHPuRTYB 结尾"><figcaption>结尾</figcaption></figure></div>
+                <ul class="rhythm-list"><li>0.0-2.9s：开头，建议学习点：前 3 秒必须让客户知道车型、产品或大件成果。</li><li>2.9-7.87s：开头，建议学习点：前 3 秒必须让客户知道车型、产品或大件成果。</li><li>7.87-20.9s：产品证明，建议学习点：用工厂过程、孔位、材料或装配画面证明产品可信。</li><li>20.9-32.2s：中段细节，建议学习点：多给细节镜头，回应适配、质量、运输或车型疑问。</li><li>32.2-43.27s：中段细节，建议学习点：多给细节镜头，回应适配、质量、运输或车型疑问。</li></ul>
+            
+                <p><strong>caption 中文摘要：</strong>涉及：福特 Bronco 复古越野车。</p>
+                <p><strong>转写/视频中文摘要：</strong>转写大意：Hello everybody. It&#x27;s been told the past. Now we can see our products. Guys, a lot of Blonkhobe products are being shipped to our US lands. So let&#x27;s have a look at our products. Now you can see we can paint it, paint it 。</p>
+                <p class="note"><strong>caption 原文：</strong>Do you think boxwoodgreen looks good?#bronco</p>
+                <p class="note"><strong>ASR 原文片段：</strong>Hello everybody. It&#x27;s been told the past. Now we can see our products. Guys, a lot of Blonkhobe products are being shipped to our US lands. So let&#x27;s have a look at our products. Now you can see we can paint it, paint it through the color of the body. We can pa</p>
+              </div>
+            </article>
+            
+
+            <article class="card video-card">
+              <div><img class="thumb" src="assets/videos/DOxdQynjijn/frame_3s.jpg" alt="DOxdQynjijn 视频截图"></div>
+              <div>
+                <h3>视频 #7：<a href="https://www.instagram.com/p/DOxdQynjijn/" target="_blank" rel="noopener noreferrer">DOxdQynjijn</a></h3>
+                <p><span class="badge blue">蓝色：视频素材已深拆</span></p>
+                <p><span class="badge yellow">疑似水印字幕噪声</span></p>
+                <p class="metric-row">
+                  <span class="metric">播放：128568</span>
+                  <span class="metric">点赞：9779</span>
+                  <span class="metric">评论：331</span>
+                </p>
+                <p>时长 80.46 秒；分辨率 720x1280；fps 30.0；ASR 语言 zh。</p>
+                
+                <p class="metric-row"><strong>真实节奏：</strong>
+                  <span class="metric">镜头段落：10</span>
+                  <span class="metric">平均段落：8.04 秒</span>
+                  <span class="metric">前 3 秒段落：1</span>
+                  <span class="metric">切换频率：1.12 cuts/10s</span>
+                  <span class="metric">中慢节奏/制造过程展示</span>
+                </p>
+                <p><span class="badge blue">蓝色：场景切分实测</span><span class="note">ffmpeg 场景切分实测</span></p>
+                <div class="timeline" aria-label="视频节奏时间轴"><span class="phase-hook" style="width:29.29%" title="0.0-23.57s 开头"></span><span class="phase-detail" style="width:5.88%" title="23.57-28.3s 中段细节"></span><span class="phase-detail" style="width:6.25%" title="28.3-33.33s 中段细节"></span><span class="phase-detail" style="width:5.22%" title="33.33-37.53s 中段细节"></span><span class="phase-detail" style="width:5.77%" title="37.53-42.17s 中段细节"></span><span class="phase-detail" style="width:8.49%" title="42.17-49.0s 中段细节"></span><span class="phase-detail" style="width:7.46%" title="49.0-55.0s 中段细节"></span><span class="phase-detail" style="width:2.95%" title="55.0-57.37s 中段细节"></span><span class="phase-detail" style="width:8.03%" title="57.37-63.83s 中段细节"></span><span class="phase-detail" style="width:20.56%" title="63.83-80.37s 中段细节"></span></div>
+                <div class="frame-strip"><figure><img src="assets/video_frames/DOxdQynjijn/0s.jpg" alt="DOxdQynjijn 0s"><figcaption>0s</figcaption></figure><figure><img src="assets/video_frames/DOxdQynjijn/3s.jpg" alt="DOxdQynjijn 3s"><figcaption>3s</figcaption></figure><figure><img src="assets/video_frames/DOxdQynjijn/mid.jpg" alt="DOxdQynjijn 中段"><figcaption>中段</figcaption></figure><figure><img src="assets/video_frames/DOxdQynjijn/end.jpg" alt="DOxdQynjijn 结尾"><figcaption>结尾</figcaption></figure></div>
+                <ul class="rhythm-list"><li>0.0-23.57s：开头，建议学习点：前 3 秒必须让客户知道车型、产品或大件成果。</li><li>23.57-28.3s：中段细节，建议学习点：多给细节镜头，回应适配、质量、运输或车型疑问。</li><li>28.3-33.33s：中段细节，建议学习点：多给细节镜头，回应适配、质量、运输或车型疑问。</li><li>33.33-37.53s：中段细节，建议学习点：多给细节镜头，回应适配、质量、运输或车型疑问。</li><li>37.53-42.17s：中段细节，建议学习点：多给细节镜头，回应适配、质量、运输或车型疑问。</li></ul>
+            
+                <p><strong>caption 中文摘要：</strong>涉及：日产/Datsun 240Z、Datsun 经典车、分销商/代理商、批发；带有发货、订单、经销或批发导向。</p>
+                <p><strong>转写/视频中文摘要：</strong>该条 ASR 命中疑似搬运水印/字幕噪声，不作为真实旁白证据；请以画面、caption、评论和场景切分为主。</p>
+                <p class="note"><strong>caption 原文：</strong>Nissan datsun240z project have been finished looking for wholesaler and distributer around world#classiccars #wholesale #distributor #nissan#datsun</p>
+                <p class="note"><strong>ASR 原文片段：</strong>不展示：ASR 不作为证据</p>
+              </div>
+            </article>
+            
+
+            <article class="card video-card">
+              <div><div class="thumb"></div></div>
+              <div>
+                <h3>视频 #8：<a href="https://www.instagram.com/p/DDY-nzPRi6q/" target="_blank" rel="noopener noreferrer">DDY-nzPRi6q</a></h3>
+                <p><span class="badge blue">蓝色：视频素材已深拆</span></p>
+                <p><span class="badge blue">ASR 可用</span></p>
+                <p class="metric-row">
+                  <span class="metric">播放：174134</span>
+                  <span class="metric">点赞：8586</span>
+                  <span class="metric">评论：220</span>
+                </p>
+                <p>时长 88.7 秒；分辨率 360x640；fps 30.0；ASR 语言 en。</p>
+                
+                <p class="metric-row"><strong>真实节奏：</strong>
+                  <span class="metric">镜头段落：26</span>
+                  <span class="metric">平均段落：3.41 秒</span>
+                  <span class="metric">前 3 秒段落：1</span>
+                  <span class="metric">切换频率：2.82 cuts/10s</span>
+                  <span class="metric">中快节奏/信息密集</span>
+                </p>
+                <p><span class="badge blue">蓝色：场景切分实测</span><span class="note">ffmpeg 场景切分实测</span></p>
+                <div class="timeline" aria-label="视频节奏时间轴"><span class="phase-hook" style="width:4.02%" title="0.0-3.57s 开头"></span><span class="phase-proof" style="width:3.56%" title="3.57-6.73s 产品证明"></span><span class="phase-proof" style="width:1.66%" title="6.73-8.2s 产品证明"></span><span class="phase-proof" style="width:7.67%" title="8.2-15.0s 产品证明"></span><span class="phase-detail" style="width:5.98%" title="15.0-20.3s 中段细节"></span><span class="phase-detail" style="width:5.83%" title="20.3-25.47s 中段细节"></span><span class="phase-detail" style="width:1.87%" title="25.47-27.13s 中段细节"></span><span class="phase-detail" style="width:7.03%" title="27.13-33.37s 中段细节"></span><span class="phase-detail" style="width:2.71%" title="33.37-35.77s 中段细节"></span><span class="phase-detail" style="width:7.40%" title="35.77-42.33s 中段细节"></span><span class="phase-detail" style="width:1.50%" title="42.33-43.37s 中段细节"></span><span class="phase-detail" style="width:1.98%" title="43.37-45.13s 中段细节"></span><span class="phase-detail" style="width:1.69%" title="45.13-46.63s 中段细节"></span><span class="phase-detail" style="width:2.75%" title="46.63-49.07s 中段细节"></span><span class="phase-detail" style="width:1.87%" title="49.07-50.73s 中段细节"></span><span class="phase-detail" style="width:2.19%" title="50.73-52.67s 中段细节"></span><span class="phase-detail" style="width:10.15%" title="52.67-61.67s 中段细节"></span><span class="phase-detail" style="width:4.92%" title="61.67-66.03s 中段细节"></span><span class="phase-detail" style="width:5.68%" title="66.03-71.07s 中段细节"></span><span class="phase-end" style="width:2.03%" title="71.07-72.87s 结尾/CTA"></span><span class="phase-end" style="width:1.87%" title="72.87-74.53s 结尾/CTA"></span><span class="phase-end" style="width:2.53%" title="74.53-76.77s 结尾/CTA"></span><span class="phase-end" style="width:1.50%" title="76.77-78.07s 结尾/CTA"></span><span class="phase-end" style="width:3.34%" title="78.07-81.03s 结尾/CTA"></span><span class="phase-end" style="width:6.25%" title="81.03-86.57s 结尾/CTA"></span><span class="phase-end" style="width:2.29%" title="86.57-88.6s 结尾/CTA"></span></div>
+                <div class="frame-strip"><figure><img src="assets/video_frames/DDY-nzPRi6q/0s.jpg" alt="DDY-nzPRi6q 0s"><figcaption>0s</figcaption></figure><figure><img src="assets/video_frames/DDY-nzPRi6q/3s.jpg" alt="DDY-nzPRi6q 3s"><figcaption>3s</figcaption></figure><figure><img src="assets/video_frames/DDY-nzPRi6q/mid.jpg" alt="DDY-nzPRi6q 中段"><figcaption>中段</figcaption></figure><figure><img src="assets/video_frames/DDY-nzPRi6q/end.jpg" alt="DDY-nzPRi6q 结尾"><figcaption>结尾</figcaption></figure></div>
+                <ul class="rhythm-list"><li>0.0-3.57s：开头，建议学习点：前 3 秒必须让客户知道车型、产品或大件成果。</li><li>3.57-6.73s：产品证明，建议学习点：用工厂过程、孔位、材料或装配画面证明产品可信。</li><li>6.73-8.2s：产品证明，建议学习点：用工厂过程、孔位、材料或装配画面证明产品可信。</li><li>8.2-15.0s：产品证明，建议学习点：用工厂过程、孔位、材料或装配画面证明产品可信。</li><li>15.0-20.3s：中段细节，建议学习点：多给细节镜头，回应适配、质量、运输或车型疑问。</li></ul>
+            
+                <p><strong>caption 中文摘要：</strong>重点在展示工厂、生产过程、冲压/装配/模具等制造能力。</p>
+                <p><strong>转写/视频中文摘要：</strong>转写大意：Hi guys, this is Juno The Parts Manufacturer. Today, I&#x27;m going to take you to talk about the Toyota ARC60 development project. We are starting working now and scanner the car body, the car doors, fenders, and hood. Open 。</p>
+                <p class="note"><strong>caption 原文：</strong>How does a mold development factory work</p>
+                <p class="note"><strong>ASR 原文片段：</strong>Hi guys, this is Juno The Parts Manufacturer. Today, I&#x27;m going to take you to talk about the Toyota ARC60 development project. We are starting working now and scanner the car body, the car doors, fenders, and hood. Open the machine mode and finally start produ</p>
+              </div>
+            </article>
+            
+
+            <article class="card video-card">
+              <div><div class="thumb"></div></div>
+              <div>
+                <h3>视频 #9：<a href="https://www.instagram.com/p/DRJYnLBkXzm/" target="_blank" rel="noopener noreferrer">DRJYnLBkXzm</a></h3>
+                <p><span class="badge blue">蓝色：视频素材已深拆</span></p>
+                <p><span class="badge blue">ASR 可用</span></p>
+                <p class="metric-row">
+                  <span class="metric">播放：173952</span>
+                  <span class="metric">点赞：8323</span>
+                  <span class="metric">评论：191</span>
+                </p>
+                <p>时长 164.79 秒；分辨率 720x1280；fps 30.0；ASR 语言 zh。</p>
+                
+                <p class="metric-row"><strong>真实节奏：</strong>
+                  <span class="metric">镜头段落：9</span>
+                  <span class="metric">平均段落：18.3 秒</span>
+                  <span class="metric">前 3 秒段落：1</span>
+                  <span class="metric">切换频率：0.49 cuts/10s</span>
+                  <span class="metric">中慢节奏/制造过程展示</span>
+                </p>
+                <p><span class="badge blue">蓝色：场景切分实测</span><span class="note">ffmpeg 场景切分实测</span></p>
+                <div class="timeline" aria-label="视频节奏时间轴"><span class="phase-hook" style="width:4.29%" title="0.0-7.07s 开头"></span><span class="phase-proof" style="width:5.04%" title="7.07-15.37s 产品证明"></span><span class="phase-detail" style="width:5.74%" title="15.37-24.83s 中段细节"></span><span class="phase-detail" style="width:1.97%" title="24.83-28.07s 中段细节"></span><span class="phase-detail" style="width:7.24%" title="28.07-40.0s 中段细节"></span><span class="phase-detail" style="width:8.74%" title="40.0-54.4s 中段细节"></span><span class="phase-detail" style="width:5.30%" title="54.4-63.13s 中段细节"></span><span class="phase-detail" style="width:3.93%" title="63.13-69.6s 中段细节"></span><span class="phase-detail" style="width:57.71%" title="69.6-164.7s 中段细节"></span></div>
+                <div class="frame-strip"><figure><img src="assets/video_frames/DRJYnLBkXzm/0s.jpg" alt="DRJYnLBkXzm 0s"><figcaption>0s</figcaption></figure><figure><img src="assets/video_frames/DRJYnLBkXzm/3s.jpg" alt="DRJYnLBkXzm 3s"><figcaption>3s</figcaption></figure></div>
+                <ul class="rhythm-list"><li>0.0-7.07s：开头，建议学习点：前 3 秒必须让客户知道车型、产品或大件成果。</li><li>7.07-15.37s：产品证明，建议学习点：用工厂过程、孔位、材料或装配画面证明产品可信。</li><li>15.37-24.83s：中段细节，建议学习点：多给细节镜头，回应适配、质量、运输或车型疑问。</li><li>24.83-28.07s：中段细节，建议学习点：多给细节镜头，回应适配、质量、运输或车型疑问。</li><li>28.07-40.0s：中段细节，建议学习点：多给细节镜头，回应适配、质量、运输或车型疑问。</li></ul>
+            
+                <p><strong>caption 中文摘要：</strong>涉及：日产/Datsun 240Z。</p>
+                <p><strong>转写/视频中文摘要：</strong>中文转写片段：帥 帥 准准帥 准帥。建议结合画面判断是否有真实产品讲解，过滤无意义字幕。</p>
+                <p class="note"><strong>caption 原文：</strong>Nisan 240z return to Shanghai automekanika show 26-29th#shsnghai#automekanika</p>
+                <p class="note"><strong>ASR 原文片段：</strong>帥 帥 准准帥 准帥</p>
+              </div>
+            </article>
+            
+      <h3>建议视频节奏</h3>
+      <table>
+        <tr><th>时间</th><th>该拍什么</th><th>为什么</th><th>证据等级</th></tr>
+        <tr><td>0-3 秒</td><td>直接给车型或成品大画面，例如整车壳、车头、车尾、关键钣金件。</td><td>海外客户先判断“是不是我关心的车型”。</td><td><span class="badge blue">蓝色：场景切分实测</span></td></tr>
+        <tr><td>3-10 秒</td><td>拍生产过程：治具、焊接、冲压、打磨、装配、质检。</td><td>回应“你们是不是真的会做”。</td><td><span class="badge blue">蓝色：场景切分实测</span></td></tr>
+        <tr><td>10-20 秒</td><td>拍细节证明：孔位、接缝、左右舵差异、材料厚度、原厂件对比。</td><td>回应适配和质量疑虑。</td><td><span class="badge green">绿色：评论问题</span></td></tr>
+        <tr><td>结尾</td><td>引导客户带车型、年份、国家、数量来问。</td><td>减少无效询价，提高销售同事回复效率。</td><td><span class="badge green">绿色：评论问题</span></td></tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>新人应该怎么拍这类账号</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>最应该拍</h3>
+          <ul>
+            <li>一条视频只讲一个车型或一个客户问题。</li>
+            <li>开头直接出现车型和产品，不要铺垫太久。</li>
+            <li>用工厂过程证明，不要只拍成品。</li>
+            <li>字幕里写清楚车型、年份、部位和客户要提供的信息。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>暂时不要学</h3>
+          <ul><li>不要照搬它有时偏随手拍的杂乱画面；新人更需要把每条视频的主题拍清楚。</li><li>不要只展示大场面而忘记说明车型、年份、材质、适配范围。</li><li>不要在没有同事确认前承诺价格、交期、库存、物流或适配结果。</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>第一周要问同事的问题</h2>
+      <ol>
+        <li>这些高频车型里，公司目前哪些能做？哪些只是竞品能做？</li>
+        <li>每个车型能做整车壳，还是只能做局部钣金件？</li>
+        <li>哪些产品可以公开拍生产过程？哪些不能拍？</li>
+        <li>客户问价格时，销售最少需要哪些信息？车型、年份、国家、数量还有什么？</li>
+        <li>客户问适配时，公司有哪些测量、原厂件对比或安装验证证据？</li>
+        <li>客户问防腐和材料时，哪些话能说，哪些需要技术确认？</li>
+      </ol>
+    </section>
+    
+</main>
+</body>
+</html>
